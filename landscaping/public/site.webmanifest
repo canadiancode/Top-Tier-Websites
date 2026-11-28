@@ -1,0 +1,14 @@
+{
+  "name": "Landscaping Company",
+  "short_name": "Landscaping Co.",
+  "description": "Year-round landscape maintenance, lawn care, planting, irrigation, and patios across Metro Vancouver.",
+  "start_url": "/landscaping/",
+  "scope": "/landscaping/",
+  "display": "standalone",
+  "background_color": "#0F2119",
+  "theme_color": "#0F2119",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}

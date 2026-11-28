@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" role="img" aria-label="Landscaping Company">
+  <title>Landscaping Company</title>
+  <rect width="48" height="48" rx="13" fill="#0F2119"/>
+  <path d="M11 37C11 22.5 21.5 11 37 11C37 25.5 26.5 37 11 37Z" fill="#3F8A50"/>
+  <path d="M11 37C17 31 24 24 30.5 17.5" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" fill="none"/>
+</svg>
