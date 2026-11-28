@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" role="img" aria-label="Tile &amp; Stone Company">
+  <title>Tile &amp; Stone Company</title>
+  <rect width="48" height="48" rx="11" fill="#24302D"/>
+  <rect x="9" y="10.5" width="14" height="8" rx="1.2" fill="#FFFFFF"/>
+  <rect x="25" y="10.5" width="14" height="8" rx="1.2" fill="#FFFFFF"/>
+  <g fill="#C9C0B1">
+    <rect x="9" y="20.6" width="3.2" height="3.6" rx="0.6"/>
+    <rect x="14.36" y="20.6" width="3.2" height="3.6" rx="0.6"/>
+    <rect x="19.72" y="20.6" width="3.2" height="3.6" rx="0.6"/>
+    <rect x="25.08" y="20.6" width="3.2" height="3.6" rx="0.6"/>
+    <rect x="30.44" y="20.6" width="3.2" height="3.6" rx="0.6"/>
+    <rect x="35.8" y="20.6" width="3.2" height="3.6" rx="0.6"/>
+  </g>
+  <rect x="9" y="26" width="30" height="2.6" rx="0.8" fill="#5CC4B5"/>
+  <rect x="9" y="30.4" width="30" height="7.6" rx="1.2" fill="#6E7B77"/>
+</svg>
