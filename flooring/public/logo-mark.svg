@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" role="img" aria-label="Flooring Company">
+  <title>Flooring Company</title>
+  <rect width="48" height="48" rx="12" fill="#1D1814"/>
+  <g fill="#E6CFAC">
+    <rect x="9" y="12" width="19" height="6.5" rx="1.6"/>
+    <rect x="30" y="12" width="9" height="6.5" rx="1.6"/>
+    <rect x="9" y="20.75" width="8" height="6.5" rx="1.6"/>
+    <rect x="9" y="29.5" width="25" height="6.5" rx="1.6"/>
+    <rect x="36" y="29.5" width="3" height="6.5" rx="1.2"/>
+  </g>
+  <rect x="19" y="20.75" width="20" height="6.5" rx="1.6" fill="#8F92EC"/>
+</svg>

@@ -1,0 +1,20 @@
+// Static site served at https://toptierwebsites.ca/flooring/ by a Cloudflare Worker (worker/index.js + static assets).
+// `npm run deploy` builds, stages dist/ into .deploy/flooring/, and runs `wrangler deploy`.
+{
+  "name": "toptierwebsites-flooring",
+  "main": "worker/index.js",
+  "compatibility_date": "2026-11-01",
+  "assets": {
+    "directory": "./.deploy",
+    "binding": "ASSETS",
+    "run_worker_first": true,
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "none"
+  },
+  "routes": [
+    { "pattern": "toptierwebsites.ca/flooring*", "zone_name": "toptierwebsites.ca" },
+    { "pattern": "www.toptierwebsites.ca/flooring*", "zone_name": "toptierwebsites.ca" }
+  ],
+  "workers_dev": true,
+  "observability": { "enabled": true }
+}
