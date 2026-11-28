@@ -1,0 +1,14 @@
+{
+  "name": "Electrical Company",
+  "short_name": "Electrical Co.",
+  "description": "Residential, strata and commercial electricians across Metro Vancouver.",
+  "start_url": "/electrical/",
+  "scope": "/electrical/",
+  "display": "standalone",
+  "background_color": "#17191D",
+  "theme_color": "#17191D",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}
