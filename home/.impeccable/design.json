@@ -1,0 +1,504 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-28T22:54:29.882059+00:00",
+  "title": "Design System: Top Tier Websites",
+  "extensions": {
+    "colorMeta": {
+      "paper": {
+        "role": "neutral",
+        "displayName": "Warm Paper",
+        "canonical": "#f3eee4",
+        "tonalRamp": [
+          "#15110a",
+          "#2c2821",
+          "#46423a",
+          "#67635a",
+          "#8a867d",
+          "#afaaa1",
+          "#d2cdc3",
+          "#f3eee4"
+        ]
+      },
+      "fog": {
+        "role": "neutral",
+        "displayName": "Fog",
+        "canonical": "#e4ded1",
+        "tonalRamp": [
+          "#151108",
+          "#2d281e",
+          "#474237",
+          "#686357",
+          "#8b867a",
+          "#b0aa9e",
+          "#d3cdc0",
+          "#f4eee1"
+        ]
+      },
+      "fog-press": {
+        "role": "neutral",
+        "displayName": "Fog Press",
+        "canonical": "#d8d1c2",
+        "tonalRamp": [
+          "#161106",
+          "#2e281d",
+          "#484235",
+          "#696355",
+          "#8c8578",
+          "#b1aa9c",
+          "#d4cdbe",
+          "#f5eede"
+        ]
+      },
+      "green": {
+        "role": "primary",
+        "displayName": "Deep Evergreen",
+        "canonical": "#0b4f3a",
+        "tonalRamp": [
+          "#01160e",
+          "#053123",
+          "#0a4f3a",
+          "#34715a",
+          "#58957c",
+          "#7dbaa1",
+          "#9fdec3",
+          "#c5fde5"
+        ]
+      },
+      "green-deep": {
+        "role": "primary",
+        "displayName": "Forest Floor",
+        "canonical": "#073626",
+        "tonalRamp": [
+          "#00170d",
+          "#023122",
+          "#214c3b",
+          "#426e5b",
+          "#65917e",
+          "#89b7a2",
+          "#acdac5",
+          "#ccfbe5"
+        ]
+      },
+      "green-2": {
+        "role": "primary",
+        "displayName": "Lifted Evergreen",
+        "canonical": "#0f6248",
+        "tonalRamp": [
+          "#00170e",
+          "#023122",
+          "#024f39",
+          "#277358",
+          "#4e977a",
+          "#73bd9e",
+          "#96e0c1",
+          "#c2fee4"
+        ]
+      },
+      "orange": {
+        "role": "secondary",
+        "displayName": "Signal Orange",
+        "canonical": "#ff5b1a",
+        "tonalRamp": [
+          "#260500",
+          "#4c1300",
+          "#71270b",
+          "#a8390e",
+          "#e05018",
+          "#fb855f",
+          "#fdbca7",
+          "#ffe9e2"
+        ]
+      },
+      "orange-lift": {
+        "role": "secondary",
+        "displayName": "Orange Lift",
+        "canonical": "#ff7a45",
+        "tonalRamp": [
+          "#240700",
+          "#491601",
+          "#722601",
+          "#a33f12",
+          "#d9581d",
+          "#fc8456",
+          "#febca3",
+          "#fdeae2"
+        ]
+      },
+      "black": {
+        "role": "tertiary",
+        "displayName": "Near-Black",
+        "canonical": "#10110e",
+        "tonalRamp": [
+          "#11120f",
+          "#282926",
+          "#42433f",
+          "#626460",
+          "#858783",
+          "#aaaba7",
+          "#cdceca",
+          "#eeefeb"
+        ]
+      },
+      "ink-soft": {
+        "role": "neutral",
+        "displayName": "Soft Ink",
+        "canonical": "#3e5e52",
+        "tonalRamp": [
+          "#01160f",
+          "#103025",
+          "#2a4a3e",
+          "#4b6b5f",
+          "#6d8f82",
+          "#91b4a6",
+          "#b4d7c9",
+          "#d4f8ea"
+        ]
+      },
+      "ink-faint": {
+        "role": "neutral",
+        "displayName": "Faint Ink",
+        "canonical": "#587166",
+        "tonalRamp": [
+          "#01160e",
+          "#172e25",
+          "#31483e",
+          "#516a5f",
+          "#738d82",
+          "#97b2a6",
+          "#bad5c9",
+          "#daf6e9"
+        ]
+      },
+      "error": {
+        "role": "neutral",
+        "displayName": "Brick",
+        "canonical": "#a3260e",
+        "tonalRamp": [
+          "#270301",
+          "#4e0e03",
+          "#7a1a07",
+          "#ad311a",
+          "#d75840",
+          "#fa846d",
+          "#fdbcad",
+          "#ffe9e4"
+        ]
+      },
+      "line": {
+        "role": "neutral",
+        "displayName": "Evergreen Hairline",
+        "canonical": "rgb(11 79 58 / 0.32)",
+        "tonalRamp": [
+          "#01160e",
+          "#053123",
+          "#0a4f3a",
+          "#34715a",
+          "#58957c",
+          "#7dbaa1",
+          "#9fdec3",
+          "#c5fde5"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "pixel-display": {
+        "displayName": "Pixel Display",
+        "purpose": "The giant single words: Found / Chosen / Booked, service words, \"Concept\"."
+      },
+      "pixel-title": {
+        "displayName": "Pixel Title",
+        "purpose": "Founder names."
+      },
+      "pixel-small": {
+        "displayName": "Pixel Small",
+        "purpose": "Step names, form title, footer name; the smallest Pixelify use."
+      },
+      "display": {
+        "displayName": "Display",
+        "purpose": "Hero H1 only."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Section headings."
+      },
+      "slab-headline": {
+        "displayName": "Slab Headline",
+        "purpose": "Value slab titles."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Beat lines, service notes, FAQ questions, case names."
+      },
+      "body-lead": {
+        "displayName": "Body Lead",
+        "purpose": "Section ledes, soft ink on paper."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Running text."
+      },
+      "control": {
+        "displayName": "Control",
+        "purpose": "Tab labels."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Mono data labels, uppercase, tabular."
+      }
+    },
+    "shadows": [
+      {
+        "name": "window-drop",
+        "value": "0 30px 60px -30px rgb(0 0 0 / 0.45)",
+        "purpose": "The hero browser window only."
+      },
+      {
+        "name": "paper-hairline",
+        "value": "drop-shadow(1px 0 0 #f3eee4) drop-shadow(-1px 0 0 #f3eee4) drop-shadow(0 1px 0 #f3eee4) drop-shadow(0 -1px 0 #f3eee4)",
+        "purpose": "filter on the fixed tab pair; traces the chamfered outline in paper over any field."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Every transition and entrance."
+      },
+      {
+        "name": "ease-in-out",
+        "value": "cubic-bezier(0.65, 0, 0.35, 1)",
+        "purpose": "Declared token for symmetric moves."
+      },
+      {
+        "name": "mask-rise",
+        "value": "translateY(108%) to 0, 1.05s ease",
+        "purpose": "Heading lines rising out of a mask."
+      },
+      {
+        "name": "reveal",
+        "value": "opacity 0, translateY(28px), blur(6px) to rest, 0.9s ease",
+        "purpose": "One-shot block reveals."
+      },
+      {
+        "name": "pixel-field",
+        "value": "--v: clamp(0, calc((var(--p) - var(--t)) * 7), 1)",
+        "purpose": "Scroll-scrubbed cell opacity; out mode clamp(0, (t + 0.15 - p) * 7, 1). Multipliers: stairs 10, towers 12, glyphs 9, letters 14 (floor 0.14). --p is 1 under reduced motion."
+      },
+      {
+        "name": "tab-state",
+        "value": "0.35s ease background/color; icon translate(2px,-2px) 0.45s; active scale(0.98)",
+        "purpose": "Tab hover and press."
+      },
+      {
+        "name": "menu-wipe",
+        "value": "clip-path inset(0 0 100% 0) to inset(0), 0.65s ease",
+        "purpose": "Full-screen menu open/close; tabs stagger 0.05s."
+      },
+      {
+        "name": "portrait-resolve",
+        "value": "mosaic 6, 10, 16, 26, 42, 70, 120 columns, 140ms per step",
+        "purpose": "Founder portraits resolving from pixels."
+      },
+      {
+        "name": "wordmark-drop",
+        "value": "translateY(-14%) to 0, 0.9s ease, 0.07s per letter",
+        "purpose": "TOP TIER wordmark letters on first view."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "lg",
+        "value": "1100px"
+      },
+      {
+        "name": "md",
+        "value": "960px"
+      },
+      {
+        "name": "sm",
+        "value": "720px"
+      },
+      {
+        "name": "xs",
+        "value": "560px"
+      }
+    ],
+    "chamfer": [
+      {
+        "name": "panel-tr",
+        "value": "clip-path: polygon(0 0, calc(100% - var(--c)) 0, 100% var(--c), 100% 100%, 0 100%)",
+        "purpose": "One top-right corner: hero band, founder cards, case frames, contact panel, reviews, browser window, chips. --c clamp(16px, 2.2vw, 36px) default."
+      },
+      {
+        "name": "panel-tl",
+        "value": "clip-path: polygon(var(--c) 0, 100% 0, 100% 100%, 0 100%, 0 var(--c))",
+        "purpose": "One top-left corner: green statement and footer panels."
+      },
+      {
+        "name": "menu-br",
+        "value": "clip-path: polygon(0 0, 100% 0, 100% calc(100% - var(--c)), calc(100% - var(--c)) 100%, 0 100%)",
+        "purpose": "Menu tabs, --c 18px."
+      },
+      {
+        "name": "tab-two-corner",
+        "value": "clip-path: polygon(0 0, calc(100% - var(--c)) 0, 100% var(--c), 100% 100%, var(--c) 100%, 0 calc(100% - var(--c)))",
+        "purpose": "Tabs: top-right and bottom-left; --c 8 / 10 / 12px by size."
+      }
+    ],
+    "brandGeometry": {
+      "source": "src/brand.js",
+      "mark": [
+        "....oo",
+        "....oo",
+        "..gggg",
+        "..gggg",
+        "gggggg",
+        "gggggg"
+      ],
+      "wordmark": "TOP TIER from a 6x7 stepped-corner alphabet, 1-cell gap, 3-cell space, one SVG path per letter, letter 1 (O) orange on the hero.",
+      "icons": "arrow, down, plus, mail, phone on a 6x6 grid, crispEdges."
+    }
+  },
+  "components": [
+    {
+      "name": "Primary Tab",
+      "kind": "button",
+      "refersTo": "tab-orange",
+      "description": "Chamfered orange tab with black text and a pixel-arrow well; the primary action.",
+      "html": "<a class=\"ds-tab ds-tab--orange\" href=\"#\">Start a project<span class=\"ds-tab__icon\"><svg width=\"12\" height=\"12\" viewBox=\"0 0 6 6\" shape-rendering=\"crispEdges\" aria-hidden=\"true\"><path fill=\"currentColor\" d=\"M2 0h4v1H2zM4 1h2v1H4zM3 2h1v1H3zM5 2h1v2H5zM2 3h1v1H2zM1 4h1v1H1zM0 5h1v1H0z\"/></svg></span></a>",
+      "css": ".ds-tab { --c: 10px; display: inline-flex; align-items: center; gap: 14px; height: 46px; padding: 0 6px 0 18px; border: 0; font-family: var(--f-sans, 'Geist', system-ui, sans-serif); font-size: 15px; font-weight: 560; letter-spacing: -0.01em; text-decoration: none; white-space: nowrap; cursor: pointer; clip-path: polygon(0 0, calc(100% - var(--c)) 0, 100% var(--c), 100% 100%, var(--c) 100%, 0 calc(100% - var(--c))); transition: background-color 0.35s cubic-bezier(0.16,1,0.3,1), transform 0.2s cubic-bezier(0.16,1,0.3,1); } .ds-tab__icon { display: grid; place-items: center; width: 34px; height: 34px; background: rgb(0 0 0 / 0.12); transition: transform 0.45s cubic-bezier(0.16,1,0.3,1); } .ds-tab:hover .ds-tab__icon { transform: translate(2px, -2px); } .ds-tab:active { transform: scale(0.98); } .ds-tab:focus-visible { outline: 2px solid currentColor; outline-offset: -5px; } .ds-tab--orange { background: #ff5b1a; color: #10110e; } .ds-tab--orange:hover { background: #ff7a45; }"
+    },
+    {
+      "name": "Evergreen Tab",
+      "kind": "button",
+      "refersTo": "tab-green",
+      "description": "Chamfered green tab with paper text; the Menu tab and secondary solid action.",
+      "html": "<a class=\"ds-tab ds-tab--green\" href=\"#\">Menu<span class=\"ds-tab__icon\"><svg width=\"12\" height=\"12\" viewBox=\"0 0 6 6\" shape-rendering=\"crispEdges\" aria-hidden=\"true\"><path fill=\"currentColor\" d=\"M2 0h4v1H2zM4 1h2v1H4zM3 2h1v1H3zM5 2h1v2H5zM2 3h1v1H2zM1 4h1v1H1zM0 5h1v1H0z\"/></svg></span></a>",
+      "css": ".ds-tab { --c: 10px; display: inline-flex; align-items: center; gap: 14px; height: 46px; padding: 0 6px 0 18px; border: 0; font-family: var(--f-sans, 'Geist', system-ui, sans-serif); font-size: 15px; font-weight: 560; letter-spacing: -0.01em; text-decoration: none; white-space: nowrap; cursor: pointer; clip-path: polygon(0 0, calc(100% - var(--c)) 0, 100% var(--c), 100% 100%, var(--c) 100%, 0 calc(100% - var(--c))); transition: background-color 0.35s cubic-bezier(0.16,1,0.3,1), transform 0.2s cubic-bezier(0.16,1,0.3,1); } .ds-tab__icon { display: grid; place-items: center; width: 34px; height: 34px; background: rgb(0 0 0 / 0.12); transition: transform 0.45s cubic-bezier(0.16,1,0.3,1); } .ds-tab:hover .ds-tab__icon { transform: translate(2px, -2px); } .ds-tab:active { transform: scale(0.98); } .ds-tab:focus-visible { outline: 2px solid currentColor; outline-offset: -5px; } .ds-tab--green { background: #0b4f3a; color: #f3eee4; } .ds-tab--green .ds-tab__icon { background: rgb(255 255 255 / 0.12); } .ds-tab--green:hover { background: #0f6248; }"
+    },
+    {
+      "name": "Black Tab",
+      "kind": "button",
+      "refersTo": "tab-black",
+      "description": "Chamfered near-black tab; the open-menu Close tab and a fallback tone over orange/green fields.",
+      "html": "<a class=\"ds-tab ds-tab--black\" href=\"#\">Close<span class=\"ds-tab__icon\"><svg width=\"12\" height=\"12\" viewBox=\"0 0 6 6\" shape-rendering=\"crispEdges\" aria-hidden=\"true\"><path fill=\"currentColor\" d=\"M2 0h4v1H2zM4 1h2v1H4zM3 2h1v1H3zM5 2h1v2H5zM2 3h1v1H2zM1 4h1v1H1zM0 5h1v1H0z\"/></svg></span></a>",
+      "css": ".ds-tab { --c: 10px; display: inline-flex; align-items: center; gap: 14px; height: 46px; padding: 0 6px 0 18px; border: 0; font-family: var(--f-sans, 'Geist', system-ui, sans-serif); font-size: 15px; font-weight: 560; letter-spacing: -0.01em; text-decoration: none; white-space: nowrap; cursor: pointer; clip-path: polygon(0 0, calc(100% - var(--c)) 0, 100% var(--c), 100% 100%, var(--c) 100%, 0 calc(100% - var(--c))); transition: background-color 0.35s cubic-bezier(0.16,1,0.3,1), transform 0.2s cubic-bezier(0.16,1,0.3,1); } .ds-tab__icon { display: grid; place-items: center; width: 34px; height: 34px; background: rgb(0 0 0 / 0.12); transition: transform 0.45s cubic-bezier(0.16,1,0.3,1); } .ds-tab:hover .ds-tab__icon { transform: translate(2px, -2px); } .ds-tab:active { transform: scale(0.98); } .ds-tab:focus-visible { outline: 2px solid currentColor; outline-offset: -5px; } .ds-tab--black { background: #10110e; color: #f3eee4; } .ds-tab--black .ds-tab__icon { background: rgb(255 255 255 / 0.12); }"
+    },
+    {
+      "name": "Fixed Tab Pair",
+      "kind": "nav",
+      "refersTo": "tab-sm",
+      "description": "Top-right fixed CTA + Menu small tabs, traced with a 1px paper hairline via drop-shadow so the chamfer holds over any field; tones switch to avoid the colour beneath.",
+      "html": "<div class=\"ds-chrome\"><a class=\"ds-ctab ds-ctab--orange\" href=\"#\">Start a project</a><button class=\"ds-ctab ds-ctab--green\" type=\"button\">Menu</button></div>",
+      "css": ".ds-chrome { display: flex; gap: 6px; padding: 14px; background: #ff5b1a; filter: drop-shadow(1px 0 0 #f3eee4) drop-shadow(-1px 0 0 #f3eee4) drop-shadow(0 1px 0 #f3eee4) drop-shadow(0 -1px 0 #f3eee4); } .ds-ctab { --c: 8px; display: inline-flex; align-items: center; height: 38px; padding: 0 14px; border: 0; font: 560 13px/1 'Geist', system-ui, sans-serif; text-decoration: none; cursor: pointer; clip-path: polygon(0 0, calc(100% - var(--c)) 0, 100% var(--c), 100% 100%, var(--c) 100%, 0 calc(100% - var(--c))); } .ds-ctab--orange { background: #10110e; color: #f3eee4; } .ds-ctab--green { background: #0b4f3a; color: #f3eee4; } .ds-ctab:focus-visible { outline: 2px solid currentColor; outline-offset: -5px; }"
+    },
+    {
+      "name": "Menu Tab",
+      "kind": "nav",
+      "refersTo": "menu-tab",
+      "description": "Large fog tab in the full-screen menu, bottom-right chamfer; fills evergreen on hover and reveals a pixel arrow.",
+      "html": "<a class=\"ds-mtab\" href=\"#\"><span>Services</span><svg width=\"12\" height=\"12\" viewBox=\"0 0 6 6\" shape-rendering=\"crispEdges\" aria-hidden=\"true\"><path fill=\"currentColor\" d=\"M2 0h4v1H2zM4 1h2v1H4zM3 2h1v1H3zM5 2h1v2H5zM2 3h1v1H2zM1 4h1v1H1zM0 5h1v1H0z\"/></svg></a>",
+      "css": ".ds-mtab { --c: 18px; display: flex; align-items: center; justify-content: space-between; min-height: 80px; padding: 0 22px; background: #e4ded1; color: #0b4f3a; text-decoration: none; font: 600 2.4rem/1 'Geist', system-ui, sans-serif; letter-spacing: -0.035em; clip-path: polygon(0 0, 100% 0, 100% calc(100% - var(--c)), calc(100% - var(--c)) 100%, 0 100%); transition: background-color 0.35s cubic-bezier(0.16,1,0.3,1), color 0.35s cubic-bezier(0.16,1,0.3,1); } .ds-mtab svg { opacity: 0; transform: translate(-6px, 6px); transition: opacity 0.35s, transform 0.45s cubic-bezier(0.16,1,0.3,1); } .ds-mtab:hover, .ds-mtab:focus-visible { background: #0b4f3a; color: #f3eee4; } .ds-mtab:hover svg, .ds-mtab:focus-visible svg { opacity: 1; transform: none; } .ds-mtab:focus-visible { outline: 2px solid #ff5b1a; outline-offset: -6px; }"
+    },
+    {
+      "name": "Chip",
+      "kind": "chip",
+      "refersTo": "chip",
+      "description": "Fog form chip with a 7px top-right chamfer; green when selected.",
+      "html": "<span class=\"ds-chip\">New website</span><span class=\"ds-chip ds-chip--on\">SEO + AI search</span>",
+      "css": ".ds-chip { --c: 7px; display: inline-block; margin-right: 8px; padding: 9px 14px; background: #e4ded1; color: #0b4f3a; font: 520 15px/1.2 'Geist', system-ui, sans-serif; clip-path: polygon(0 0, calc(100% - var(--c)) 0, 100% var(--c), 100% 100%, 0 100%); cursor: pointer; transition: background-color 0.3s, color 0.3s; } .ds-chip:hover { background: #d8d1c2; } .ds-chip--on, .ds-chip--on:hover { background: #0b4f3a; color: #f3eee4; }"
+    },
+    {
+      "name": "Underline Field",
+      "kind": "input",
+      "refersTo": "input-field",
+      "description": "Underline-only field, zero radius; orange underline and green wash on focus.",
+      "html": "<label class=\"ds-field\"><span class=\"ds-field__label\">Your name <em>Required</em></span><input placeholder=\"Jordan Lee\"></label>",
+      "css": ".ds-field { display: flex; flex-direction: column; gap: 4px; color: #0b4f3a; font-family: 'Geist', system-ui, sans-serif; } .ds-field__label { display: flex; justify-content: space-between; font-size: 14px; font-weight: 560; } .ds-field__label em { font: 450 10.5px 'Geist Mono', ui-monospace, monospace; font-style: normal; text-transform: uppercase; color: #3e5e52; } .ds-field input { padding: 11px 0 10px; border: 0; border-bottom: 1.5px solid #0b4f3a; border-radius: 0; background: transparent; color: #0b4f3a; font: inherit; font-size: 17px; caret-color: #ff5b1a; transition: border-color 0.25s, box-shadow 0.25s, background-color 0.25s; } .ds-field input::placeholder { color: #587166; } .ds-field input:focus-visible { outline: none; border-bottom-color: #ff5b1a; box-shadow: 0 2px 0 #ff5b1a; background: rgb(11 79 58 / 0.04); }"
+    },
+    {
+      "name": "Founder Card",
+      "kind": "card",
+      "refersTo": "founder-card",
+      "description": "Fog card with a top-right chamfer: pixel-resolving grayscale portrait under a green screen blend, Pixelify name, mono role, soft-ink bio.",
+      "html": "<article class=\"ds-founder\"><div class=\"ds-founder__img\"></div><div class=\"ds-founder__text\"><h3>Kevin</h3><p class=\"ds-label\">Developer</p><p class=\"ds-founder__bio\">Full-stack developer focused on search and automation.</p></div></article>",
+      "css": ".ds-founder { --c: 32px; display: grid; grid-template-columns: 1fr 1fr; max-width: 560px; background: #e4ded1; color: #0b4f3a; clip-path: polygon(0 0, calc(100% - var(--c)) 0, 100% var(--c), 100% 100%, 0 100%); } .ds-founder__img { aspect-ratio: 4/5; background: #0b4f3a; } .ds-founder__text { display: flex; flex-direction: column; padding: 24px; } .ds-founder h3 { margin: 0; font: 600 3.2rem/0.9 'Pixelify Sans', monospace; } .ds-label { margin: 10px 0 0; font: 450 12px/1.35 'Geist Mono', ui-monospace, monospace; letter-spacing: 0.01em; text-transform: uppercase; } .ds-founder__bio { margin: auto 0 0; padding-top: 28px; font: 400 1.05rem/1.5 'Geist', system-ui, sans-serif; color: #3e5e52; }"
+    },
+    {
+      "name": "Value Slab with Pixel Teeth",
+      "kind": "custom",
+      "refersTo": "slab-fog",
+      "description": "Full-width sticky slab with a toothed pixel top edge in its own colour; tones orange, black, green, fog.",
+      "html": "<div class=\"ds-slabwrap\"><article class=\"ds-slab\"><div class=\"ds-teeth\"><i style=\"grid-column:2\"></i><i style=\"grid-column:3\"></i><i style=\"grid-column:6\"></i><i style=\"grid-column:9\"></i><i style=\"grid-column:10\"></i><i style=\"grid-column:11\"></i></div><h3>No templates.</h3></article></div>",
+      "css": ".ds-slabwrap { padding-top: 40px; background: #f3eee4; } .ds-slab { position: relative; padding: 40px 24px; background: #e4ded1; color: #0b4f3a; } .ds-teeth { position: absolute; left: 0; right: 0; bottom: calc(100% - 1px); display: grid; grid-template-columns: repeat(12, 1fr); } .ds-teeth i { aspect-ratio: 1; background: #e4ded1; } .ds-slab h3 { margin: 0; font: 540 4rem/0.92 'Geist', system-ui, sans-serif; letter-spacing: -0.04em; }"
+    },
+    {
+      "name": "Concept Tag",
+      "kind": "chip",
+      "refersTo": "tag",
+      "description": "Orange mono tag labelling concept builds honestly.",
+      "html": "<span class=\"ds-tag\">Concept site</span>",
+      "css": ".ds-tag { display: inline-block; padding: 4px 9px; background: #ff5b1a; color: #10110e; font: 450 11px/1.35 'Geist Mono', ui-monospace, monospace; text-transform: uppercase; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Stacked Tiers",
+    "overview": "The page is built the way the brand mark is built: out of square blocks. The mark is three tiers stepping up a 6 × 6 grid with the top tier in orange, and the whole site repeats that move. Pixel skylines rise out of each coloured section into the one above it, the Found / Chosen / Booked stage builds the mark tier by tier as you scroll, value slabs stack on top of one another, and the giant TOP TIER wordmark is drawn from the same cell alphabet. The lineage is huehaus.design, pinned by the user: dense, confident, grid-tabled, with big pixel words set against plain grotesque text.\n\nColour comes in full-bleed fields, not accents sprinkled on white. A warm paper ground carries deep evergreen ink; evergreen, near-black and signal-orange fields take whole sections; a second, darker cream (fog) marks objects that sit on paper (founder cards, menu tabs, chips, the fourth value slab). Every box is square-cornered, and a box that matters loses one corner to a chamfer. Hairline evergreen rules divide grid tables; there are no cards with shadows.\n\nMotion is scrubbed, not timed, wherever blocks are involved: a section writes one `--p` scroll variable (0 to 1) and every cell, letter or step reads it against its own `--t` threshold, so the build is tied to the scrollbar and resolves to its end state under reduced motion or without JS. One-shot entrances (mask-line headings, blur-up reveals, the wordmark letters dropping in) use one exponential ease-out.",
+    "keyCharacteristics": [
+      "Paper ground, evergreen ink, full-bleed evergreen / black / orange fields; fog for objects resting on paper.",
+      "Square cells everywhere: mark, wordmark, icons, skylines, glyphs, progress stairs.",
+      "Zero radius; chamfered corners (one corner on panels, two on tabs).",
+      "Pixelify Sans for giant words only; Geist for headlines and text; Geist Mono for data labels.",
+      "Scroll-scrubbed pixel fields driven by one `--p` variable with per-cell `--t` thresholds.",
+      "Fixed tabs top-right that switch tone to stay visible over any field, traced with a paper hairline."
+    ],
+    "rules": [
+      {
+        "name": "The Field Not Accent Rule",
+        "body": "Evergreen, black and orange are spent as full-width section fields or solid objects. A new surface picks a field; it does not paint coloured text or borders onto paper.",
+        "section": "colors"
+      },
+      {
+        "name": "The Fog Is An Object Rule",
+        "body": "Fog marks things that sit on paper (cards, tabs, chips, the last slab). Sections are paper or a full field, never fog.",
+        "section": "colors"
+      },
+      {
+        "name": "The Black On Orange Rule",
+        "body": "Orange always carries black text (tabs, tags, the orange slab and service). Orange is never used as text on paper.",
+        "section": "colors"
+      },
+      {
+        "name": "The Giant Words Rule",
+        "body": "Pixelify Sans is for one word or a name set large (1.8rem and up). Never sentences, never body, never buttons.",
+        "section": "typography"
+      },
+      {
+        "name": "The Mono Is Data Rule",
+        "body": "Geist Mono is for labels, tags, URLs, coordinates and metadata. Headlines and sentences are Geist.",
+        "section": "typography"
+      },
+      {
+        "name": "The Stack Not Lift Rule",
+        "body": "Things gain depth by overlapping in order (slabs, skylines), not by floating. The browser window is the one cast shadow.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do build new surfaces from full fields (paper, green, black, orange) and put objects on paper in fog.",
+      "Do cut one corner of any significant panel and two opposite corners of any tab; keep every radius at 0.",
+      "Do drive any pixel or letter build from a section `--p` (0 to 1) with per-cell `--t` thresholds, and resolve to `--p: 1` under reduced motion.",
+      "Do draw new marks, icons and glyphs on the square cell grid with `crispEdges`, from `src/brand.js` geometry where it exists.",
+      "Do keep the fixed tabs' tone switch and paper hairline whenever a new field colour is introduced; add the colour to the tab sampler's palette.",
+      "Do lay out dense information as hairline grid tables with mono labels heading each cell."
+    ],
+    "donts": [
+      "Don't round corners or soften boxes with radius, pills or shadows; the browser window is the one cast shadow.",
+      "Don't set Pixelify Sans below about 1.8rem or for sentences, body text or controls.",
+      "Don't set headlines or sentences in Geist Mono; mono is for data labels.",
+      "Don't put orange text on paper or paper text on orange; orange carries black.",
+      "Don't use fog as a section ground.",
+      "Don't animate pixel fields on a timer or loop; blocks follow the scrollbar."
+    ]
+  }
+}

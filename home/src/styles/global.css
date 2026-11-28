@@ -1284,8 +1284,9 @@ html:not(.js) .system__progress,
 }
 .slab__side {
   display: grid;
-  justify-items: end;
-  gap: clamp(28px, 4vw, 56px);
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: start;
+  gap: clamp(20px, 2.4vw, 36px);
 }
 .slab__glyph {
   width: clamp(88px, 10vw, 156px);
@@ -2009,7 +2010,7 @@ html:not(.js) .system__progress,
     grid-template-columns: 1fr;
   }
   .slab__side {
-    justify-items: start;
+    grid-template-columns: 1fr;
   }
   .founders__grid {
     grid-template-columns: 1fr;
