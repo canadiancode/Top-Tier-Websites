@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" role="img" aria-label="Roofing &amp; Siding Company">
+  <title>Roofing &amp; Siding Company</title>
+  <rect width="48" height="48" rx="11" fill="#171C22"/>
+  <path d="M24 7.5 43 25.5H36.4L24 13.8 11.6 25.5H5Z" fill="#FFFFFF"/>
+  <path d="M24 17.2 35.6 28.2H30.2L24 22.4 17.8 28.2H12.4Z" fill="#D9773F"/>
+  <g stroke="#FFFFFF" stroke-opacity="0.5" stroke-width="2.25" stroke-linecap="round">
+    <path d="M14 32.5H34"/><path d="M14 36.75H34"/><path d="M14 41H34"/>
+  </g>
+</svg>

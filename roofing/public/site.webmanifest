@@ -1,0 +1,14 @@
+{
+  "name": "Roofing & Siding Company",
+  "short_name": "Roofing & Siding",
+  "description": "Roof replacement, repairs, flat roofing and siding across Metro Vancouver.",
+  "start_url": "/roofing/",
+  "scope": "/roofing/",
+  "display": "standalone",
+  "background_color": "#171C22",
+  "theme_color": "#171C22",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}

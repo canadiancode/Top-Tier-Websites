@@ -1,0 +1,21 @@
+// Static site served at https://toptierwebsites.ca/roofing/ by a Cloudflare Worker (worker/index.js + static assets).
+// `npm run deploy` builds, stages dist/ into .deploy/roofing/, and runs `wrangler deploy`.
+// The domain root (/, /robots.txt, /llms.txt) belongs to another Worker; this one only owns /roofing*.
+{
+  "name": "toptierwebsites-roofing",
+  "main": "worker/index.js",
+  "compatibility_date": "2026-11-01",
+  "assets": {
+    "directory": "./.deploy",
+    "binding": "ASSETS",
+    "run_worker_first": true,
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "none"
+  },
+  "routes": [
+    { "pattern": "toptierwebsites.ca/roofing*", "zone_name": "toptierwebsites.ca" },
+    { "pattern": "www.toptierwebsites.ca/roofing*", "zone_name": "toptierwebsites.ca" }
+  ],
+  "workers_dev": true,
+  "observability": { "enabled": true }
+}
