@@ -1,0 +1,64 @@
+# Top Tier Websites — agency homepage
+
+Part of the [Top Tier Websites](../README.md) repo. Live at https://toptierwebsites.ca/ (the domain root).
+
+React + Vite site for the studio itself, with Framer Motion and Lenis. The HTML is prerendered for search engines and AI agents, following the same architecture as [`../snow`](../snow/).
+
+## Run
+
+```bash
+npm install
+npm run dev               # http://localhost:5220/
+npm run build             # production build + prerendered HTML + root robots.txt / llms.txt in dist/
+npm run test:browsers     # Playwright: Chromium, Firefox, WebKit × desktop, tablet, mobile (+ SEO checks), port 5220
+npm run test:live         # same suite against https://toptierwebsites.ca/ (adds redirect, 404 and /snow/ checks)
+npm run deploy            # build, stage to .deploy/, wrangler deploy
+```
+
+## Where things live
+
+| What | File |
+|---|---|
+| Email, phone, booking link | `src/config.js` |
+| All page copy (services, concept sites, process, founders, FAQ, reviews) | `src/content.js` |
+| Project form submission | `src/submitProject.js` |
+| Brand geometry: mark, pixel wordmark, colours | `src/brand.js` |
+| SEO head and JSON-LD (Organization, ProfessionalService, Person ×2, WebSite, WebPage) | `index.html` |
+| FAQPage JSON-LD (built from the FAQ copy) | `scripts/prerender.mjs` |
+| Root `robots.txt` and `llms.txt` (built from `WORK` in content.js) | `scripts/root-files.mjs` |
+| Design tokens and styles | `src/styles/global.css` |
+| Design system record | `DESIGN.md`, `PRODUCT.md` |
+
+## Placeholders to replace before you rely on them
+
+- **Email** `hello@toptierwebsites.ca` and **phone** `604-555-0142` (a reserved fictional number). Change them in `src/config.js` and `index.html` (JSON-LD). `public/llms.txt` is generated from `config.js`.
+- **Booking link:** `bookingUrl` in `src/config.js` is empty, so "Book a call" opens a pre-written email. Paste a Cal.com or Calendly link there.
+- **Project form:** there is no backend yet. Submitting opens the visitor's email app with the brief written out to the studio inbox. `src/submitProject.js` shows how to switch to Formspree or similar.
+- **Reviews:** add real, attributable reviews to `REVIEWS` in `src/content.js`. The section stays hidden while that list is empty.
+- **Nick's photo** is the 200×200 LinkedIn image. A larger photo (at least 960×1200) would look sharper; replace `public/media/nick.jpg`.
+
+## Concept sites
+
+The Work section, the footer and the root `robots.txt` / `llms.txt` come from `WORK` in `src/content.js`. When an industry site goes live:
+
+1. Set `live: true` for its slug.
+2. Run `node scripts/capture-work.mjs <slug>`. It records a scroll-through video (`public/media/work-<slug>.mp4`) and a poster (`work-<slug>.jpg`) from the live site. Requires ffmpeg and Playwright's Chromium.
+3. Commit and push. Workers Builds redeploys the homepage.
+
+## Brand
+
+The mark is three tiers stepping up, with the top tier in orange (`public/logo-mark.svg`, `logo-mark-dark.svg`). The wordmark "TOP TIER" uses a custom pixel alphabet in `src/brand.js`, where every letter steps its corners the same way the mark does. Run `node scripts/make-brand.mjs` to regenerate the favicon set (`favicon.svg`, `favicon.ico`, `apple-touch-icon.png`, `icon-192/512.png`), `logo.png` and `og-image.jpg` from the same cells.
+
+Kevin's photo is his own Drive original. The Shopify shirt logo was removed by patching in nearby fabric. The duotone look on the page comes from CSS; the files are full colour.
+
+## Hosting (Cloudflare)
+
+- Worker `toptierwebsites-home` (`wrangler.jsonc`, `worker/index.js`). Routes: `toptierwebsites.ca/*` and `www.toptierwebsites.ca/*`. Industry Workers keep their more specific `/<slug>*` routes, which take precedence.
+- The Worker sends `http://` and `www` to `https://toptierwebsites.ca` with a 301. Everything else is served from static assets, and unknown paths get `404.html`.
+- **Auto-deploy:** Workers Builds rebuilds on pushes to `main` that touch `home/*`. Settings: root directory `home`, build command `npm run build && node scripts/stage-deploy.mjs`, deploy command `npx wrangler deploy`, `NODE_VERSION=22`.
+
+## SEO and AI discoverability
+
+- The full page is prerendered (`scripts/prerender.mjs`), so crawlers and AI agents don't need JavaScript.
+- Search targets: Vancouver web design, trades and contractor web design, AI-search optimization, and AI automation for small business.
+- After launch, submit `https://toptierwebsites.ca/sitemap.xml` in Google Search Console and Bing Webmaster Tools, and set up a Google Business Profile as a service-area business in Vancouver.
