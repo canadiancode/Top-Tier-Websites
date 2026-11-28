@@ -38,7 +38,7 @@ Screenshots from every engine and size are saved to `test-results/screens/`. An 
 
 ## Hosting (Cloudflare)
 
-- **Auto-deploy:** every push to `main` that changes anything under `snow/` triggers a Cloudflare Workers Build. It runs in `snow/`, uses Node 22, and runs `npm run build && node scripts/stage-deploy.mjs`, then `npx wrangler deploy`. Pushes that only touch other site folders don't rebuild this one. You can follow builds in the Cloudflare dashboard under Workers & Pages → toptierwebsites-snow → Deployments.
+- **Auto-deploy:** every push to `main` that changes anything under `snow/` triggers a Cloudflare Workers Build. It runs in `snow/`, uses Node 22, and runs `npm run build && node scripts/stage-deploy.mjs`, then `npx wrangler deploy`. Pushes that only touch other site folders don't rebuild this one (watch path `snow/*`). You can follow builds in the Cloudflare dashboard under Workers & Pages → toptierwebsites-snow → Deployments.
 - `npm run deploy` still works for a manual deploy from your machine.
 
 - Live at `https://toptierwebsites.ca/snow/`, served by the Worker `toptierwebsites-snow` (`wrangler.jsonc`, `worker/index.js`). A backup URL is the Worker's workers.dev address.

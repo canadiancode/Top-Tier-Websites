@@ -17,11 +17,15 @@ npm run deploy           # build, prerender, deploy to Cloudflare
 npm run test:live        # same tests against the live URL
 ```
 
+## Deploys
+
+Each site's Cloudflare Worker is connected to this repo through Workers Builds. A push to `main` rebuilds and deploys only the sites whose folders changed: each Worker has its own root directory and build watch path, e.g. `snow/*`.
+
 ## Adding a new industry site
 
 1. Create a folder named for the URL path, e.g. `electrical/` for `toptierwebsites.ca/electrical/`.
 2. Set Vite's `base` to `/<folder>/` and stage the build under `.deploy/<folder>/`. Copy `snow/scripts/stage-deploy.mjs` and update the folder name.
-3. Give it its own Worker in `wrangler.jsonc`, e.g. `toptierwebsites-electrical`, with the route `toptierwebsites.ca/<folder>*`.
+3. Give it its own Worker in `wrangler.jsonc`, e.g. `toptierwebsites-electrical`, with the route `toptierwebsites.ca/<folder>*`. Run `npm run deploy` once, then connect the Worker to this repo in the Cloudflare dashboard (Settings → Builds). Use root directory `<folder>`, build command `npm run build && node scripts/stage-deploy.mjs`, deploy command `npx wrangler deploy`, watch path `<folder>/*`, and variable `NODE_VERSION=22`.
 4. Add it to the table above.
 
 ## Domain notes
