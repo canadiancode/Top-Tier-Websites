@@ -1,0 +1,14 @@
+# Shared ignores for every site folder
+node_modules/
+dist/
+dist-ssr/
+.deploy/
+.wrangler/
+test-results/
+playwright-report/
+.impeccable/review/
+.impeccable/mocks/
+.env
+.env.*
+*.local
+.DS_Store

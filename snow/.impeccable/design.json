@@ -1,0 +1,552 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-28T20:12:19.214570+00:00",
+  "title": "Design System: Snow Removal Company",
+  "extensions": {
+    "colorMeta": {
+      "ice": {
+        "role": "primary",
+        "displayName": "Dispatch Ice",
+        "canonical": "#1f6feb",
+        "tonalRamp": [
+          "#081a36",
+          "#0e2f62",
+          "#154793",
+          "#1d60c9",
+          "#3f80e4",
+          "#79a6ec",
+          "#afcaf4",
+          "#e4edfb"
+        ]
+      },
+      "ice-hover": {
+        "role": "primary",
+        "displayName": "Pressed Ice",
+        "canonical": "#1a60cf",
+        "tonalRamp": [
+          "#081936",
+          "#0e2f62",
+          "#154693",
+          "#1d5fc9",
+          "#3f7fe4",
+          "#79a6ec",
+          "#afc9f4",
+          "#e4edfb"
+        ]
+      },
+      "ice-soft": {
+        "role": "primary",
+        "displayName": "Ice Wash",
+        "canonical": "#d9e8fd",
+        "tonalRamp": [
+          "#081b36",
+          "#0e3162",
+          "#154a93",
+          "#1d64c9",
+          "#3f84e4",
+          "#79a9ec",
+          "#afcbf4",
+          "#e4eefb"
+        ]
+      },
+      "ice-glow": {
+        "role": "primary",
+        "displayName": "Night Glow",
+        "canonical": "#8ec0ff",
+        "tonalRamp": [
+          "#081c36",
+          "#0e3362",
+          "#154d93",
+          "#1d69c9",
+          "#3f88e4",
+          "#79acec",
+          "#afcdf4",
+          "#e4eefb"
+        ]
+      },
+      "frost-bg": {
+        "role": "neutral",
+        "displayName": "Frost Ground",
+        "canonical": "#f5f8fb",
+        "tonalRamp": [
+          "#111f2c",
+          "#203850",
+          "#305478",
+          "#4273a4",
+          "#6291c0",
+          "#92b2d3",
+          "#bdd1e5",
+          "#e9f0f6"
+        ]
+      },
+      "surface": {
+        "role": "neutral",
+        "displayName": "Snow Surface",
+        "canonical": "#ffffff",
+        "tonalRamp": [
+          "#0b1726",
+          "#1c2b3d",
+          "#3a4b5f",
+          "#5d6d80",
+          "#8b9aab",
+          "#b8c6d6",
+          "#dbe7f4",
+          "#f5f8fb"
+        ]
+      },
+      "frost": {
+        "role": "neutral",
+        "displayName": "Frost",
+        "canonical": "#e9f0f8",
+        "tonalRamp": [
+          "#0f1e2e",
+          "#1b3655",
+          "#295180",
+          "#376fae",
+          "#598eca",
+          "#8bb0da",
+          "#b9d0e9",
+          "#e8eff8"
+        ]
+      },
+      "frost-2": {
+        "role": "neutral",
+        "displayName": "Deep Frost",
+        "canonical": "#dbe7f4",
+        "tonalRamp": [
+          "#0e1e2f",
+          "#1a3756",
+          "#275281",
+          "#3670b0",
+          "#578fcc",
+          "#8ab1db",
+          "#b9d0ea",
+          "#e8eff8"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Winter Ink",
+        "canonical": "#0b1726",
+        "tonalRamp": [
+          "#050d18",
+          "#07121f",
+          "#0a1a2e",
+          "#10243d",
+          "#2a3f5a",
+          "#6d8199",
+          "#b8c6d6",
+          "#e9f0f8"
+        ]
+      },
+      "ink-2": {
+        "role": "neutral",
+        "displayName": "Slate",
+        "canonical": "#435468",
+        "tonalRamp": [
+          "#181e25",
+          "#2c3744",
+          "#425366",
+          "#5a718c",
+          "#7a8fa9",
+          "#a2b1c3",
+          "#c7d0db",
+          "#eceff3"
+        ]
+      },
+      "ink-3": {
+        "role": "neutral",
+        "displayName": "Mist",
+        "canonical": "#5d6d80",
+        "tonalRamp": [
+          "#1a1e23",
+          "#2f3741",
+          "#475361",
+          "#617185",
+          "#8090a3",
+          "#a6b1bf",
+          "#cad0d8",
+          "#edeff2"
+        ]
+      },
+      "line": {
+        "role": "neutral",
+        "displayName": "Hairline",
+        "canonical": "rgba(11, 23, 38, 0.1)",
+        "tonalRamp": [
+          "#0b1726",
+          "#1c2b3d",
+          "#3a4b5f",
+          "#5d6d80",
+          "#8b9aab",
+          "#b8c6d6",
+          "#dbe7f4",
+          "#f5f8fb"
+        ]
+      },
+      "line-strong": {
+        "role": "neutral",
+        "displayName": "Hairline Strong",
+        "canonical": "rgba(11, 23, 38, 0.18)",
+        "tonalRamp": [
+          "#0b1726",
+          "#1c2b3d",
+          "#3a4b5f",
+          "#5d6d80",
+          "#8b9aab",
+          "#b8c6d6",
+          "#dbe7f4",
+          "#f5f8fb"
+        ]
+      },
+      "navy-950": {
+        "role": "neutral",
+        "displayName": "Night 950",
+        "canonical": "#050d18",
+        "tonalRamp": [
+          "#050d18",
+          "#07121f",
+          "#0a1a2e",
+          "#10243d",
+          "#2a3f5a",
+          "#6d8199",
+          "#b8c6d6",
+          "#e9f0f8"
+        ]
+      },
+      "navy-900": {
+        "role": "neutral",
+        "displayName": "Night 900",
+        "canonical": "#07121f",
+        "tonalRamp": [
+          "#050d18",
+          "#07121f",
+          "#0a1a2e",
+          "#10243d",
+          "#2a3f5a",
+          "#6d8199",
+          "#b8c6d6",
+          "#e9f0f8"
+        ]
+      },
+      "navy-800": {
+        "role": "neutral",
+        "displayName": "Night 800",
+        "canonical": "#0a1a2e",
+        "tonalRamp": [
+          "#050d18",
+          "#07121f",
+          "#0a1a2e",
+          "#10243d",
+          "#2a3f5a",
+          "#6d8199",
+          "#b8c6d6",
+          "#e9f0f8"
+        ]
+      },
+      "navy-700": {
+        "role": "neutral",
+        "displayName": "Night 700",
+        "canonical": "#10243d",
+        "tonalRamp": [
+          "#050d18",
+          "#07121f",
+          "#0a1a2e",
+          "#10243d",
+          "#2a3f5a",
+          "#6d8199",
+          "#b8c6d6",
+          "#e9f0f8"
+        ]
+      },
+      "on-dark": {
+        "role": "neutral",
+        "displayName": "Snowlight",
+        "canonical": "#eef4fb",
+        "tonalRamp": [
+          "#0c1d32",
+          "#15355b",
+          "#205088",
+          "#2c6dba",
+          "#4d8cd5",
+          "#83afe2",
+          "#b5cfee",
+          "#e6eff9"
+        ]
+      },
+      "on-dark-2": {
+        "role": "neutral",
+        "displayName": "Dusk Text",
+        "canonical": "#a9bbd0",
+        "tonalRamp": [
+          "#161e28",
+          "#283749",
+          "#3b526d",
+          "#517094",
+          "#718fb2",
+          "#9cb1c9",
+          "#c4d0df",
+          "#ebeff4"
+        ]
+      },
+      "line-dark": {
+        "role": "neutral",
+        "displayName": "Night Hairline",
+        "canonical": "rgba(238, 244, 251, 0.14)",
+        "tonalRamp": [
+          "#0b1726",
+          "#1c2b3d",
+          "#3a4b5f",
+          "#5d6d80",
+          "#8b9aab",
+          "#b8c6d6",
+          "#dbe7f4",
+          "#f5f8fb"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Hero headline only."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Section headings, mask-line reveal."
+      },
+      "statement": {
+        "displayName": "Statement",
+        "purpose": "The intro statement with scroll-linked word fill."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Service and plan names."
+      },
+      "title-sm": {
+        "displayName": "Title Sm",
+        "purpose": "Step, standard, and point titles."
+      },
+      "numeric": {
+        "displayName": "Numeric",
+        "purpose": "Threshold values in trigger strip and pills; scales up for the services readout."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Default copy, 40-62ch measures."
+      },
+      "body-lead": {
+        "displayName": "Body Lead",
+        "purpose": "Lead paragraphs beside section headings."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Form labels and small sentence-case captions."
+      }
+    },
+    "shadows": [
+      {
+        "name": "soft",
+        "value": "0 1px 2px rgba(11,23,38,0.04), 0 12px 32px -12px rgba(11,23,38,0.14)",
+        "purpose": "Resting cards on light ground (--shadow-soft)."
+      },
+      {
+        "name": "lift",
+        "value": "0 2px 4px rgba(11,23,38,0.05), 0 32px 64px -24px rgba(11,23,38,0.28)",
+        "purpose": "Services frame and featured plan (--shadow-lift)."
+      },
+      {
+        "name": "deep-on-night",
+        "value": "0 40px 80px -40px rgba(0,0,0,0.6)",
+        "purpose": "White panels on navy: quote panel, visit report (report uses 0 50px 100px -40px rgba(0,0,0,0.7))."
+      },
+      {
+        "name": "ice-glow",
+        "value": "0 14px 30px -14px rgba(31,111,235,0.7)",
+        "purpose": "Primary button hover only."
+      },
+      {
+        "name": "focus-halo",
+        "value": "0 0 0 4px rgba(31,111,235,0.16)",
+        "purpose": "Focused inputs; on dark use rgba(142,192,255,0.18)."
+      },
+      {
+        "name": "glass-highlight",
+        "value": "inset 0 1px 0 rgba(255,255,255,0.08)",
+        "purpose": "Top-edge highlight on navy glass and the featured plan."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Exponential ease-out for every transition and reveal (--ease; Framer EASE)."
+      },
+      {
+        "name": "ease-soft",
+        "value": "cubic-bezier(0.32, 0.72, 0, 1)",
+        "purpose": "Secondary soft curve (--ease-soft)."
+      },
+      {
+        "name": "mask-reveal",
+        "value": "y 105% to 0, 1.05s, stagger 0.09s",
+        "purpose": "Heading lines rising out of a mask."
+      },
+      {
+        "name": "fade-up",
+        "value": "opacity 0, y 28px, blur 6px to rest, 0.9s",
+        "purpose": "Supporting content reveals."
+      },
+      {
+        "name": "state",
+        "value": "0.3s-0.6s",
+        "purpose": "Hover, focus, and nav state changes."
+      },
+      {
+        "name": "lenis",
+        "value": "duration 1.15, easing 1-(1-t)^4",
+        "purpose": "Smooth scroll; disabled under prefers-reduced-motion."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "lg",
+        "value": "1180px"
+      },
+      {
+        "name": "md",
+        "value": "960px"
+      },
+      {
+        "name": "sm",
+        "value": "640px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Ice pill with trailing icon disc; the main quote action.",
+      "html": "<a class=\"ds-btn ds-btn-primary\" href=\"#\"><span>Get a free quote</span><span class=\"ds-btn-icon\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M7 7h10v10\"/><path d=\"M7 17 17 7\"/></svg></span></a>",
+      "css": ".ds-btn { display:inline-flex; align-items:center; gap:14px; padding:8px 8px 8px 22px; min-height:52px; border-radius:999px; border:0; font-family:var(--font-body); font-weight:560; font-size:0.98rem; letter-spacing:-0.005em; text-decoration:none; cursor:pointer; transition:background-color .45s cubic-bezier(0.16,1,0.3,1), transform .45s cubic-bezier(0.16,1,0.3,1), box-shadow .45s cubic-bezier(0.16,1,0.3,1); } .ds-btn-icon { display:grid; place-items:center; width:36px; height:36px; border-radius:50%; background:rgba(255,255,255,0.14); transition:transform .55s cubic-bezier(0.16,1,0.3,1); } .ds-btn:hover .ds-btn-icon { transform:translate(2px,-1px) scale(1.06); } .ds-btn:active { transform:scale(0.98); } .ds-btn:focus-visible { outline:2px solid var(--ice, #1f6feb); outline-offset:3px; } .ds-btn-primary { background:var(--ice, #1f6feb); color:#fff; } .ds-btn-primary:hover { background:var(--ice-hover, #1a60cf); box-shadow:0 14px 30px -14px rgba(31,111,235,0.7); }"
+    },
+    {
+      "name": "Light Button",
+      "kind": "button",
+      "refersTo": "button-light",
+      "description": "White pill for use on navy grounds (nav CTA, featured plan).",
+      "html": "<div class=\"ds-dark-stage\"><a class=\"ds-btn-light\" href=\"#\"><span>Quote flat rate</span><span class=\"ds-btn-light-icon\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M7 7h10v10\"/><path d=\"M7 17 17 7\"/></svg></span></a></div>",
+      "css": ".ds-dark-stage { background:var(--navy-800, #0a1a2e); padding:32px; border-radius:28px; } .ds-btn-light { display:inline-flex; align-items:center; gap:14px; padding:8px 8px 8px 22px; min-height:52px; border-radius:999px; background:#fff; color:var(--ink, #0b1726); font-family:var(--font-body); font-weight:560; font-size:0.98rem; text-decoration:none; transition:background-color .45s cubic-bezier(0.16,1,0.3,1), transform .45s cubic-bezier(0.16,1,0.3,1); } .ds-btn-light-icon { display:grid; place-items:center; width:36px; height:36px; border-radius:50%; background:var(--frost, #e9f0f8); transition:transform .55s cubic-bezier(0.16,1,0.3,1), background-color .45s; } .ds-btn-light:hover { background:var(--frost, #e9f0f8); } .ds-btn-light:hover .ds-btn-light-icon { background:#fff; transform:translate(2px,-1px) scale(1.06); } .ds-btn-light:active { transform:scale(0.98); } .ds-btn-light:focus-visible { outline:2px solid var(--ice-glow, #8ec0ff); outline-offset:3px; }"
+    },
+    {
+      "name": "Text Field",
+      "kind": "input",
+      "refersTo": "input-field",
+      "description": "52px field with label above, ice focus halo.",
+      "html": "<label class=\"ds-field\"><span class=\"ds-field-label\">Email <span class=\"ds-req\">*</span></span><input class=\"ds-input\" type=\"email\" placeholder=\"you@building.ca\"></label>",
+      "css": ".ds-field { display:flex; flex-direction:column; gap:8px; font-family:var(--font-body); max-width:360px; } .ds-field-label { font-size:0.88rem; font-weight:580; color:var(--ink-2, #435468); } .ds-req { color:var(--ice, #1f6feb); } .ds-input { min-height:52px; padding:13px 16px; border-radius:12px; border:1px solid var(--line-strong, rgba(11,23,38,0.18)); background:#fff; color:var(--ink, #0b1726); font:inherit; font-size:1rem; caret-color:var(--ice, #1f6feb); outline:none; transition:border-color .3s cubic-bezier(0.16,1,0.3,1), box-shadow .3s cubic-bezier(0.16,1,0.3,1); } .ds-input:hover { border-color:rgba(11,23,38,0.3); } .ds-input:focus { border-color:var(--ice, #1f6feb); box-shadow:0 0 0 4px rgba(31,111,235,0.16); }"
+    },
+    {
+      "name": "Choice Chips",
+      "kind": "chip",
+      "refersTo": "chip",
+      "description": "Pill radio/checkbox chips; selected inverts to ink.",
+      "html": "<div class=\"ds-chips\"><label class=\"ds-chip ds-chip-on\"><input type=\"radio\" name=\"p\" checked>Strata</label><label class=\"ds-chip\"><input type=\"radio\" name=\"p\">Commercial</label><label class=\"ds-chip\"><input type=\"radio\" name=\"p\">Retail plaza</label></div>",
+      "css": ".ds-chips { display:flex; flex-wrap:wrap; gap:8px; font-family:var(--font-body); } .ds-chip { position:relative; display:inline-flex; align-items:center; min-height:42px; padding:8px 16px; border-radius:999px; border:1px solid var(--line-strong, rgba(11,23,38,0.18)); background:#fff; color:var(--ink, #0b1726); font-size:0.93rem; font-weight:520; cursor:pointer; transition:background-color .35s cubic-bezier(0.16,1,0.3,1), border-color .35s, color .35s; } .ds-chip input { position:absolute; inset:0; opacity:0; margin:0; cursor:pointer; } .ds-chip:hover { border-color:rgba(11,23,38,0.34); } .ds-chip:has(input:focus-visible) { outline:2px solid var(--ice, #1f6feb); outline-offset:2px; } .ds-chip-on { background:var(--ink, #0b1726); border-color:var(--ink, #0b1726); color:#fff; }"
+    },
+    {
+      "name": "Floating Nav",
+      "kind": "nav",
+      "refersTo": "",
+      "description": "Inset pill nav; solid white glass state past the hero.",
+      "html": "<nav class=\"ds-nav\"><strong class=\"ds-nav-brand\">Snow Removal Company</strong><span class=\"ds-nav-links\"><a href=\"#\">Services</a><a href=\"#\">Plans</a><a href=\"#\">FAQ</a></span><a class=\"ds-nav-cta\" href=\"#\">Free quote</a></nav>",
+      "css": ".ds-nav { display:flex; align-items:center; justify-content:space-between; gap:24px; padding:10px 10px 10px 18px; border-radius:999px; background:rgba(255,255,255,0.82); border:1px solid rgba(11,23,38,0.08); box-shadow:0 18px 40px -24px rgba(11,23,38,0.35); backdrop-filter:blur(18px) saturate(140%); color:var(--ink, #0b1726); font-family:var(--font-body); } .ds-nav-brand { font-family:var(--font-display); font-weight:760; letter-spacing:-0.02em; } .ds-nav-links { display:flex; gap:4px; } .ds-nav-links a { padding:8px 14px; border-radius:999px; font-size:0.94rem; font-weight:520; color:inherit; text-decoration:none; opacity:0.86; transition:opacity .3s, background-color .4s cubic-bezier(0.16,1,0.3,1); } .ds-nav-links a:hover { opacity:1; background:var(--frost, #e9f0f8); } .ds-nav-links a:focus-visible, .ds-nav-cta:focus-visible { outline:2px solid var(--ice, #1f6feb); outline-offset:3px; } .ds-nav-cta { min-height:44px; display:inline-flex; align-items:center; padding:0 18px; border-radius:999px; background:var(--ice, #1f6feb); color:#fff; font-size:0.92rem; font-weight:560; text-decoration:none; transition:background-color .45s cubic-bezier(0.16,1,0.3,1); } .ds-nav-cta:hover { background:var(--ice-hover, #1a60cf); }"
+    },
+    {
+      "name": "Plan Card",
+      "kind": "card",
+      "refersTo": "plan-card",
+      "description": "28px slab with hairline-split feature list; featured variant on navy.",
+      "html": "<article class=\"ds-plan\"><h3 class=\"ds-plan-name\">Pay per Visit</h3><p class=\"ds-plan-tag\">Pay only for the winter you actually get.</p><ul class=\"ds-plan-list\"><li><span class=\"ds-check\"><svg width=\"12\" height=\"12\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M20 6 9 17l-5-5\"/></svg></span>Fixed, upfront price per visit type</li><li><span class=\"ds-check\"><svg width=\"12\" height=\"12\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M20 6 9 17l-5-5\"/></svg></span>GPS-logged reporting</li></ul></article>",
+      "css": ".ds-plan { max-width:420px; padding:clamp(28px,3.5vw,48px); border-radius:28px; background:#fff; border:1px solid var(--line, rgba(11,23,38,0.1)); box-shadow:0 1px 2px rgba(11,23,38,0.04), 0 12px 32px -12px rgba(11,23,38,0.14); color:var(--ink, #0b1726); font-family:var(--font-body); } .ds-plan-name { margin:0; font-family:var(--font-display); font-size:clamp(1.9rem,3vw,2.6rem); font-weight:760; letter-spacing:-0.035em; line-height:1.05; } .ds-plan-tag { margin:12px 0 0; font-family:var(--font-display); font-size:1.2rem; font-weight:650; letter-spacing:-0.015em; color:var(--ice, #1f6feb); } .ds-plan-list { list-style:none; margin:32px 0 0; padding:28px 0 0; border-top:1px solid var(--line, rgba(11,23,38,0.1)); display:grid; gap:14px; } .ds-plan-list li { display:flex; gap:12px; align-items:flex-start; } .ds-check { flex:none; display:grid; place-items:center; width:22px; height:22px; margin-top:2px; border-radius:50%; background:var(--ice-soft, #d9e8fd); color:var(--ice, #1f6feb); }"
+    },
+    {
+      "name": "Trigger Strip",
+      "kind": "custom",
+      "refersTo": "",
+      "description": "Signature: thresholds as tabular display numerals over captions, under a hairline, on graded navy.",
+      "html": "<ul class=\"ds-triggers\"><li><b>24/7</b><span>Storm dispatch, all season</span></li><li><b>&lt; 1 °C</b><span>Walkways pre-treated</span></li><li><b>3 cm</b><span>Full clearing begins</span></li><li><b>GPS</b><span>Every visit logged</span></li></ul>",
+      "css": ".ds-triggers { list-style:none; margin:0; padding:22px 28px 34px; display:grid; grid-template-columns:repeat(4,1fr); gap:24px; background:var(--navy-950, #050d18); border-top:1px solid rgba(255,255,255,0.16); color:#fff; font-family:var(--font-body); } .ds-triggers li { display:flex; flex-direction:column; gap:2px; } .ds-triggers b { font-family:var(--font-display); font-size:1.35rem; font-weight:760; letter-spacing:-0.02em; font-variant-numeric:tabular-nums; white-space:nowrap; } .ds-triggers span { font-size:0.9rem; color:var(--on-dark-2, #a9bbd0); }"
+    },
+    {
+      "name": "Trigger Pill",
+      "kind": "chip",
+      "refersTo": "trigger-pill",
+      "description": "Ice numeric pill beside a service name.",
+      "html": "<h3 class=\"ds-svc\">Full clearing <span class=\"ds-trig\">3 cm+</span></h3>",
+      "css": ".ds-svc { margin:0; font-family:var(--font-display); font-size:clamp(2rem,3.4vw,3rem); font-weight:760; letter-spacing:-0.035em; line-height:1.05; color:var(--ink, #0b1726); } .ds-trig { display:inline-block; vertical-align:0.42em; margin-left:14px; padding:4px 12px; border-radius:999px; background:var(--ice-soft, #d9e8fd); color:var(--ice, #1f6feb); font-size:1rem; font-weight:760; letter-spacing:-0.01em; line-height:1.3; font-variant-numeric:tabular-nums; white-space:nowrap; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Night Dispatch Desk",
+    "overview": "The system is the category standard for a premium commercial-service contractor, executed at full craft: the composure of a BrightView-class service brand with Stripe-level finish. It alternates between two grounds. Daylight sections sit on a cool frost-white field with deep winter-navy ink; night sections drop into graded navy, either solid or as full-bleed video plates shaded from the left and the bottom. One ice-blue accent carries every action and every live value, so the eye always lands on \"what triggers service\" and \"how to get a quote\".\n\nCredibility comes from operational specifics set as typography (thresholds like \"3 cm\" and \"< 1 °C\" in tabular display numerals), from documents rendered as UI (a sample visit report with route map, rows, and photo proof), and from generous air between sections. Type is Manrope set large, heavy, and tightly tracked for headings; Onest carries body copy at a comfortable 1.0625rem. Controls are soft and pill-shaped; containers are large-radius slabs with diffuse, low-contrast shadows.\n\nMotion is slow and settled: Lenis smooth scroll, mask-line heading reveals, blur-to-sharp fade-ups, a scroll-linked word fill on the intro statement, and a scroll-pinned services stage whose video plate and readout change with the active service. Everything eases on one exponential ease-out curve and degrades to static under reduced motion. The direction explicitly refuses snowflake clip art, icon-card grids, and stock \"winter wonderland\" fluff.",
+    "keyCharacteristics": [
+      "Frost-white day sections alternating with navy night sections and navy-graded video plates.",
+      "A single ice-blue accent for action, live state, and threshold values.",
+      "Manrope display at 720-780 weight with negative tracking; Onest body.",
+      "Thresholds and times set as tabular display numerals, never as adjectives.",
+      "Pill controls, 28px slab containers, hairline rules, soft negative-spread shadows.",
+      "One easing curve, cubic-bezier(0.16, 1, 0.3, 1), on every transition and reveal."
+    ],
+    "rules": [
+      {
+        "name": "The One Ice Rule",
+        "body": "Ice blue is the only accent hue. It marks action or live operational state; it never decorates. On navy it shifts to Night Glow rather than introducing a second color.",
+        "section": "colors"
+      },
+      {
+        "name": "The Graded Plate Rule",
+        "body": "Video never sits raw behind text. Every plate is shaded with navy-950 gradients (from the left and from the bottom on the hero; a full left-to-right wash on the quote band; a bottom fade inside framed plates) so white text holds AA contrast.",
+        "section": "colors"
+      },
+      {
+        "name": "The Numbers Are Type Rule",
+        "body": "Operational facts (cm, °C, times, phone numbers) are set in tabular figures, and the important ones in Manrope display weight. A threshold is shown, never described.",
+        "section": "typography"
+      },
+      {
+        "name": "The Sentence Case Rule",
+        "body": "All labels, badges, and captions are sentence case at normal tracking. Negative tracking is for display sizes only.",
+        "section": "typography"
+      },
+      {
+        "name": "The Ambient Shadow Rule",
+        "body": "Shadows are diffuse with a negative spread and low alpha, cast straight down. No hard offsets, no visible shadow edges.",
+        "section": "elevation"
+      },
+      {
+        "name": "The Glass Over Video Rule",
+        "body": "Backdrop blur (18-20px, saturate 140%) is used only for elements that float above moving imagery.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do reserve ice (#1f6feb) for actions and live operational values; use ice-glow (#8ec0ff) for the same roles on navy.",
+      "Do alternate frost-white and navy grounds, and shade every video plate with navy-950 gradients before placing text on it.",
+      "Do set thresholds, times, and phone numbers in tabular figures, and key thresholds in Manrope at 760.",
+      "Do keep controls pill-shaped (999px), inputs at 12px, and large containers at 28px.",
+      "Do ease every transition and reveal on cubic-bezier(0.16, 1, 0.3, 1), with reveals around 0.9-1.05s and state changes 0.3-0.6s, and drop motion and video autoplay under prefers-reduced-motion.",
+      "Do pair every quote CTA with the click-to-call phone link.",
+      "Do label placeholder testimonials and sample reports visibly as samples."
+    ],
+    "donts": [
+      "Don't introduce a second accent hue, gradients of ice into other hues, or warm \"holiday\" colors.",
+      "Don't use snowflake clip art, icon-card grids, or stock \"winter wonderland\" imagery; use real operational footage graded to navy.",
+      "Don't use uppercase tracked labels or small labels above section headings; headings stand on their own. A sentence-case caption naming a data value (\"Dispatch trigger\" over the readout) is a readout, not a heading label, and stays allowed.",
+      "Don't use hard offset shadows or visible shadow edges; depth is ambient and tonal.",
+      "Don't describe reliability with adjectives where a threshold, time, or log entry can be shown.",
+      "Don't place glass blur over flat backgrounds; it belongs only over moving imagery."
+    ]
+  }
+}
