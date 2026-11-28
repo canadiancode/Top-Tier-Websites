@@ -1,9 +1,10 @@
 import { useRef } from 'react'
 import { COLORS } from '../brand'
-import { MEDIA, bookingHref } from '../config'
+import { bookingHref } from '../config'
 import { HERO } from '../content'
-import { LazyVideo, useScrollVar } from '../lib'
-import { Logo, PixelField, PixelIcon, Tab, Wordmark } from './Pixel'
+import { useScrollVar } from '../lib'
+import HeroObject from './HeroObject'
+import { Logo, PixelField, Tab, Wordmark } from './Pixel'
 
 export default function Hero() {
   const ref = useRef(null)
@@ -30,18 +31,6 @@ export default function Hero() {
           tones={['#0F6248', '#16774F', COLORS.greenDeep]}
           span={0.9}
         />
-        <PixelField
-          className="hero__pixels hero__pixels--r"
-          cols={6}
-          rows={10}
-          seed={8}
-          from="random"
-          mode="out"
-          density={0.26}
-          tones={['#0F6248', COLORS.orange, '#16774F']}
-          span={0.9}
-        />
-
         <div className="hero__copy">
           <h1 className="hero__title">
             {HERO.title.map((line, i) => (
@@ -66,28 +55,9 @@ export default function Hero() {
           </div>
         </div>
 
-        <figure className="hero__window enter-open" style={{ '--d': '0.2s' }}>
-          <div className="browser">
-            <div className="browser__bar">
-              <span className="browser__dots" aria-hidden="true">
-                <i />
-                <i />
-                <i />
-              </span>
-              <span className="browser__url">toptierwebsites.ca/snow/</span>
-              <span className="browser__tag">Concept build</span>
-            </div>
-            <a className="browser__view" href="/snow/" aria-label="Open the Snow Removal Company concept site">
-              <LazyVideo src={MEDIA.heroVideo} poster={MEDIA.heroPoster} className="browser__video" />
-            </a>
-          </div>
-          <figcaption className="hero__caption">
-            <span>Live concept site for a snow removal company, built by us.</span>
-            <a href="/snow/" className="textlink textlink--light">
-              Open it <PixelIcon name="arrow" size={10} />
-            </a>
-          </figcaption>
-        </figure>
+        <div className="hero__visual enter-open" style={{ '--d': '0.2s' }}>
+          <HeroObject />
+        </div>
       </div>
 
       <ul className="hero__meta" aria-label="About the studio">

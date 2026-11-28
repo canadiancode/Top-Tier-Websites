@@ -70,19 +70,26 @@ test.describe('Top Tier Websites home page', () => {
     await page.screenshot({ path: `${SHOTS}/${test.info().project.name}-full.png`, fullPage: true })
   })
 
-  test('the concept-site windows are wired to the live snow site', async ({ page }) => {
+  test('the hero 3D object renders, with a still fallback', async ({ page }) => {
+    const errors = []
+    page.on('pageerror', (e) => errors.push(e.message))
     await page.goto('./', { waitUntil: 'load' })
-    const hero = page.locator('.hero video')
-    await expect(hero).toHaveAttribute('poster', /work-snow\.jpg/)
-    const info = await hero.evaluate(async (v) => {
-      const canPlay = v.canPlayType('video/mp4; codecs="avc1.42E01E"')
-      await new Promise((r) => setTimeout(r, 2500))
-      return { canPlay, src: v.currentSrc, ready: v.readyState }
-    })
-    test.info().annotations.push({ type: 'hero-video', description: JSON.stringify(info) })
-    expect(info.src).toMatch(/work-snow\.mp4$/)
-    if (info.canPlay) expect(info.ready).toBeGreaterThan(0)
-    await expect(page.locator('.hero a[href="/snow/"]').first()).toBeAttached()
+    const obj = page.locator('.hero__object')
+    // The still render is wired as the fallback (shown until three.js is live, or instead of it).
+    await expect(obj).toHaveAttribute('style', /hero-object\.png/)
+    // three.js loads after hydration; engines without WebGL keep the still render.
+    await expect(obj).toHaveAttribute('data-ready', /^(true|fallback)$/, { timeout: 15000 })
+    const ready = await obj.getAttribute('data-ready')
+    test.info().annotations.push({ type: 'hero-object', description: ready })
+    if (ready === 'true') {
+      const canvas = obj.locator('canvas')
+      await expect(canvas).toHaveCount(1)
+      const box = await canvas.boundingBox()
+      expect(box.width).toBeGreaterThan(200)
+      expect(box.height).toBeGreaterThan(200)
+    }
+    expect(errors, errors.join('\n')).toEqual([])
+    // The concept sites are still linked from the Work section.
     await expect(page.locator('#work a[href="/snow/"]').first()).toBeAttached()
   })
 

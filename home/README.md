@@ -26,6 +26,7 @@ npm run deploy            # build, stage to .deploy/, wrangler deploy
 | SEO head and JSON-LD (Organization, ProfessionalService, Person ×2, WebSite, WebPage) | `index.html` |
 | FAQPage JSON-LD (built from the FAQ copy) | `scripts/prerender.mjs` |
 | Root `robots.txt` and `llms.txt` (built from `WORK` in content.js) | `scripts/root-files.mjs` |
+| Hero 3D object (three.js voxel build) | `src/heroScene.js`, loaded by `src/components/HeroObject.jsx` |
 | Design tokens and styles | `src/styles/global.css` |
 | Design system record | `DESIGN.md`, `PRODUCT.md` |
 
@@ -44,6 +45,10 @@ The Work section, the footer and the root `robots.txt` / `llms.txt` come from `W
 1. Set `live: true` for its slug.
 2. Run `node scripts/capture-work.mjs <slug>`. It records a scroll-through video (`public/media/work-<slug>.mp4`) and a poster (`work-<slug>.jpg`) from the live site. Requires ffmpeg and Playwright's Chromium.
 3. Commit and push. Workers Builds redeploys the homepage.
+
+## Hero object
+
+The hero shows the Top Tier mark built in voxels with three.js: three tiers stepping up, carrying a service van, a storefront and a map pin. The blocks drop in and assemble on load, the top tier restacks every few seconds, and the object tilts toward the pointer. three.js loads after the page hydrates, so it never delays the first paint. With reduced motion the finished build stands still. Without WebGL or JavaScript, the still render `public/media/hero-object.png` shows instead. After changing `src/heroScene.js`, run `npm run dev` and then `node scripts/make-hero-poster.mjs` to refresh that still.
 
 ## Brand
 

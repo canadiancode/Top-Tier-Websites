@@ -69,6 +69,7 @@ test.describe('SEO & AI readiness', () => {
       'logo-mark.svg',
       'media/work-snow.mp4',
       'media/work-snow.jpg',
+      'media/hero-object.png',
       'media/kevin.jpg',
       'media/nick.jpg',
     ]) {
