@@ -13,12 +13,7 @@
   },
   "routes": [
     { "pattern": "toptierwebsites.ca/snow*", "zone_name": "toptierwebsites.ca" },
-    { "pattern": "www.toptierwebsites.ca/snow*", "zone_name": "toptierwebsites.ca" },
-    { "pattern": "toptierwebsites.ca/", "zone_name": "toptierwebsites.ca" },
-    { "pattern": "www.toptierwebsites.ca/", "zone_name": "toptierwebsites.ca" },
-    { "pattern": "toptierwebsites.ca/robots.txt", "zone_name": "toptierwebsites.ca" },
-    { "pattern": "toptierwebsites.ca/llms.txt", "zone_name": "toptierwebsites.ca" },
-    { "pattern": "toptierwebsites.ca/favicon.ico", "zone_name": "toptierwebsites.ca" }
+    { "pattern": "www.toptierwebsites.ca/snow*", "zone_name": "toptierwebsites.ca" }
   ],
   "workers_dev": true,
   "observability": { "enabled": true }

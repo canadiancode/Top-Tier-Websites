@@ -4,6 +4,7 @@ Industry demo websites, one folder per site. Each folder is a self-contained pro
 
 | Folder | Industry | Live URL | Stack |
 |---|---|---|---|
+| [`home/`](home/) | The agency homepage (domain root) | https://toptierwebsites.ca/ | React + Vite, Framer Motion, prerendered |
 | [`snow/`](snow/) | Commercial & strata snow removal (Metro Vancouver) | https://toptierwebsites.ca/snow/ | React + Vite, Framer Motion, prerendered |
 
 ## Working on a site
@@ -31,4 +32,5 @@ Each site's Cloudflare Worker is connected to this repo through Workers Builds. 
 ## Domain notes
 
 - `toptierwebsites.ca` is on Cloudflare with two proxied placeholder records (`AAAA @` and `AAAA www` → `100::`). These are what let path-based Worker routes receive traffic.
-- The `snow` Worker also handles the domain root for now. It redirects `/` to `/snow/`, sends `http` and `www` to `https://toptierwebsites.ca`, and serves `/robots.txt`, `/llms.txt` and `/favicon.ico`. When a real homepage exists, move those responsibilities to it (see `snow/worker/index.js`).
+- The `home` Worker (`toptierwebsites-home`, routes `toptierwebsites.ca/*` and `www.toptierwebsites.ca/*`) owns the domain root: the homepage, `/robots.txt`, `/llms.txt`, `/sitemap.xml`, `/favicon.ico`, a 404 page for unknown paths, and the `http`/`www` → `https://toptierwebsites.ca` redirects. Each industry Worker's `/<slug>*` route is more specific, so it wins over `/*`.
+- When a new industry site goes live, set `live: true` for it in `home/src/content.js` and run `node scripts/capture-work.mjs <slug>` in `home/`. The root `robots.txt` and `llms.txt` are generated from that list on every build.
