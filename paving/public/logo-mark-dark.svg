@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" role="img" aria-label="Asphalt &amp; Paving Company">
+  <title>Asphalt &amp; Paving Company</title>
+  <clipPath id="apcTile"><rect width="48" height="48" rx="11"/></clipPath>
+  <g clip-path="url(#apcTile)">
+    <rect width="48" height="48" fill="#17181B"/>
+    <rect x="6" y="14" width="13" height="4" rx="1" fill="#F4B400"/>
+    <rect x="25" y="14" width="13" height="4" rx="1" fill="#F4B400"/>
+    <rect x="44" y="14" width="13" height="4" rx="1" fill="#F4B400"/>
+    <rect y="27" width="48" height="5" fill="#45464B"/>
+    <rect y="32" width="48" height="8" fill="#A39E94"/>
+    <rect y="40" width="48" height="8" fill="#6E5A49"/>
+    <rect x="0.5" y="0.5" width="47" height="47" rx="10.5" fill="none" stroke="#FFFFFF" stroke-opacity="0.16"/>
+  </g>
+</svg>
