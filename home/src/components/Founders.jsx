@@ -38,22 +38,29 @@ function PixelPortrait({ src, alt }) {
       const off = document.createElement('canvas')
       const octx = off.getContext('2d')
       const steps = [6, 10, 16, 26, 42, 70, 120]
-      let k = 0
+      let k = -1
       const t0 = performance.now()
       const draw = (now) => {
-        const idx = Math.min(steps.length - 1, Math.floor((now - t0) / 140))
-        if (idx !== k || now === t0) {
-          k = idx
-          const cols = steps[idx]
-          const rows = Math.round((cols * H) / W)
-          off.width = cols
-          off.height = rows
-          octx.drawImage(img, ((W - dw) / 2) * (cols / W), ((H - dh) / 2) * (rows / H), dw * (cols / W), dh * (rows / H))
-          ctx.imageSmoothingEnabled = false
-          ctx.clearRect(0, 0, W, H)
-          ctx.drawImage(off, 0, 0, cols, rows, 0, 0, W, H)
+        // rAF timestamps can predate t0 by a frame; clamp so the first step is always valid.
+        const elapsed = Math.max(0, now - t0)
+        const idx = Math.min(steps.length - 1, Math.floor(elapsed / 140))
+        try {
+          if (idx !== k) {
+            k = idx
+            const cols = steps[idx]
+            const rows = Math.round((cols * H) / W)
+            off.width = cols
+            off.height = rows
+            octx.drawImage(img, ((W - dw) / 2) * (cols / W), ((H - dh) / 2) * (rows / H), dw * (cols / W), dh * (rows / H))
+            ctx.imageSmoothingEnabled = false
+            ctx.clearRect(0, 0, W, H)
+            ctx.drawImage(off, 0, 0, cols, rows, 0, 0, W, H)
+          }
+        } catch {
+          c.classList.add('is-done') // never leave a portrait stuck in pixels
+          return
         }
-        if (now - t0 < steps.length * 140) raf = requestAnimationFrame(draw)
+        if (elapsed < steps.length * 140) raf = requestAnimationFrame(draw)
         else c.classList.add('is-done')
       }
       raf = requestAnimationFrame(draw)
