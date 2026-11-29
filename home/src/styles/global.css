@@ -592,9 +592,15 @@ textarea {
   z-index: 0;
 }
 .hero__pixels--l {
+  /* Fills the band's height and keeps its rows pinned to the bottom. In a short, wide window
+     the field is taller than the band; the extra top rows are clipped rather than spilling
+     up over the logo. */
   left: 0;
+  top: 0;
   bottom: 0;
   width: 34%;
+  overflow: hidden;
+  align-content: unsafe end;
 }
 .hero__pixels--r {
   right: 0;

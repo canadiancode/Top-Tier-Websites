@@ -165,6 +165,30 @@ test.describe('Top Tier Websites home page', () => {
     await expect(page.getByRole('button', { name: 'Menu' })).toBeFocused()
   })
 
+  test('hero pixel blocks stay inside the green band and never cover the logo', async ({ browser }) => {
+    // Short, wide windows make the band shorter than the pixel field; it must clip, not spill up.
+    for (const viewport of [
+      { width: 1600, height: 700 },
+      { width: 1280, height: 600 },
+    ]) {
+      const page = await browser.newPage({ viewport })
+      await page.goto('/')
+      const r = await page.evaluate(() => {
+        const logo = document.querySelector('.hero__logo').getBoundingClientRect()
+        const band = document.querySelector('.hero__band').getBoundingClientRect()
+        const field = document.querySelector('.hero__pixels--l').getBoundingClientRect()
+        const y = logo.top + logo.height / 2
+        const covered = [logo.left + 4, logo.left + logo.width / 2, logo.right - 4].some((x) =>
+          document.elementsFromPoint(x, y).some((el) => el.closest('.hero__pixels')),
+        )
+        return { covered, fieldTop: field.top, bandTop: band.top }
+      })
+      expect(r.covered).toBe(false)
+      expect(r.fieldTop).toBeGreaterThanOrEqual(r.bandTop - 0.5)
+      await page.close()
+    }
+  })
+
   test('when autoplay is refused, concept previews fall back to still images (no play buttons)', async ({ browser }) => {
     const ctx = await browser.newContext({ viewport: { width: 1280, height: 800 } })
     await ctx.addInitScript(() => {
