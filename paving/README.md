@@ -42,7 +42,7 @@ Screenshots from every engine and size are saved to `test-results/screens/`. An 
 
 - Served by the Worker `toptierwebsites-paving` (`wrangler.jsonc`, `worker/index.js`) on the routes `toptierwebsites.ca/paving*` and `www.toptierwebsites.ca/paving*`. `www` and `http` are 301-redirected to `https://toptierwebsites.ca`.
 - The domain root (`/`, `/robots.txt`, `/llms.txt`, `/favicon.ico`) belongs to the Worker of the root site, so this site has no root routes and no `robots.txt` of its own. Its sitemap should be listed in the root `robots.txt`.
-- **Auto-deploy (to be connected):** a Cloudflare Workers Build on `main` with root directory `paving`, build command `npm run build && node scripts/stage-deploy.mjs`, deploy command `npx wrangler deploy`, `NODE_VERSION=22`, and build watch path `paving/*` so pushes that only touch other site folders don't rebuild this one.
+- **Auto-deploy (connected):** a Cloudflare Workers Build on `main` with root directory `paving`, build command `npm run build && node scripts/stage-deploy.mjs`, deploy command `npx wrangler deploy`, `NODE_VERSION=22`, and build watch path `paving/*` so pushes that only touch other site folders don't rebuild this one.
 - `npm run deploy` works for a manual deploy from your machine.
 
 ## SEO and AI discoverability
