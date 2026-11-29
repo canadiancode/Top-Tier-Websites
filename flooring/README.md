@@ -46,7 +46,7 @@ Screenshots from every engine and size are saved to `test-results/screens/`. An 
 
 - Served at `https://toptierwebsites.ca/flooring/` by the Worker `toptierwebsites-flooring` (`wrangler.jsonc`, `worker/index.js`), with assets staged in `.deploy/flooring/`.
 - Routes: `toptierwebsites.ca/flooring*` and `www.toptierwebsites.ca/flooring*` only; `www` and `http` are 301-redirected to `https://toptierwebsites.ca`. The domain root, `/robots.txt` and `/llms.txt` belong to the Worker that owns the root.
-- **Auto-deploy** (to be connected): a Cloudflare Workers Build on pushes to `main` with root directory `flooring`, build command `npm run build && node scripts/stage-deploy.mjs`, deploy command `npx wrangler deploy`, `NODE_VERSION=22`, and build watch path `flooring/*`, so pushes to other site folders don't rebuild this one.
+- **Auto-deploy (connected):** a Cloudflare Workers Build on pushes to `main` with root directory `flooring`, build command `npm run build && node scripts/stage-deploy.mjs`, deploy command `npx wrangler deploy`, `NODE_VERSION=22`, and build watch path `flooring/*`, so pushes to other site folders don't rebuild this one.
 - `npm run deploy` works for a manual deploy from your machine.
 
 ## SEO and AI discoverability
