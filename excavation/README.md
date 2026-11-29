@@ -43,7 +43,7 @@ Screenshots from every engine and size are saved to `test-results/screens/`. An 
 
 - Served by the Worker `toptierwebsites-excavation` (`wrangler.jsonc`, `worker/index.js`) on the routes `toptierwebsites.ca/excavation*` and `www.toptierwebsites.ca/excavation*`. `www` and `http` are 301-redirected to `https://toptierwebsites.ca`. A backup URL is the Worker's workers.dev address.
 - The domain root (`/`, `/robots.txt`, `/llms.txt`) belongs to the domain-root Worker; this Worker claims nothing outside `/excavation`. Add `Sitemap: https://toptierwebsites.ca/excavation/sitemap.xml` to the root `robots.txt`.
-- **Auto-deploy (to be connected):** a Cloudflare Workers Build for `toptierwebsites-excavation` with root directory `excavation`, build command `npm run build && node scripts/stage-deploy.mjs`, deploy command `npx wrangler deploy`, `NODE_VERSION=22`, and build watch path `excavation/*`, so pushes that only touch other site folders don't rebuild this one.
+- **Auto-deploy (connected):** a Cloudflare Workers Build for `toptierwebsites-excavation` with root directory `excavation`, build command `npm run build && node scripts/stage-deploy.mjs`, deploy command `npx wrangler deploy`, `NODE_VERSION=22`, and build watch path `excavation/*`, so pushes that only touch other site folders don't rebuild this one.
 - `npm run deploy` works for a manual deploy from your machine.
 
 ## SEO and AI discoverability
