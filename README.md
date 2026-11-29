@@ -6,6 +6,18 @@ Industry demo websites, one folder per site. Each folder is a self-contained pro
 |---|---|---|---|
 | [`home/`](home/) | The agency homepage (domain root) | https://toptierwebsites.ca/ | React + Vite, Framer Motion, prerendered |
 | [`snow/`](snow/) | Commercial & strata snow removal (Metro Vancouver) | https://toptierwebsites.ca/snow/ | React + Vite, Framer Motion, prerendered |
+| [`electrical/`](electrical/) | Electrician: residential, strata and commercial | https://toptierwebsites.ca/electrical/ | React + Vite, Framer Motion, prerendered |
+| [`drywall/`](drywall/) | Drywall, taping and mudding, finishing | https://toptierwebsites.ca/drywall/ | React + Vite, Framer Motion, prerendered |
+| [`excavation/`](excavation/) | Excavation and earthmoving | https://toptierwebsites.ca/excavation/ | React + Vite, Framer Motion, prerendered |
+| [`tile/`](tile/) | Tile and stone setting | https://toptierwebsites.ca/tile/ | React + Vite, Framer Motion, prerendered |
+| [`flooring/`](flooring/) | Flooring supply and install | https://toptierwebsites.ca/flooring/ | React + Vite, Framer Motion, prerendered |
+| [`paving/`](paving/) | Asphalt and paving | https://toptierwebsites.ca/paving/ | React + Vite, Framer Motion, prerendered |
+| [`landscaping/`](landscaping/) | Landscaping and landscape maintenance | https://toptierwebsites.ca/landscaping/ | React + Vite, Framer Motion, prerendered |
+| [`pressure-washing/`](pressure-washing/) | Pressure washing and surface restoration | https://toptierwebsites.ca/pressure-washing/ | React + Vite, Framer Motion, prerendered |
+| [`garage-doors/`](garage-doors/) | Commercial garage door and gate services | https://toptierwebsites.ca/garage-doors/ | React + Vite, Framer Motion, prerendered |
+| [`roofing/`](roofing/) | Roofing and siding | https://toptierwebsites.ca/roofing/ | React + Vite, Framer Motion, prerendered |
+
+`prompts/build-service-sites.md` is the master prompt that produced the ten industry sites above.
 
 ## Working on a site
 
