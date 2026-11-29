@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" role="img" aria-label="Pressure Washing Company">
+  <title>Pressure Washing Company</title>
+  <clipPath id="pwcL"><rect x="2" y="2" width="44" height="44" rx="12"/></clipPath>
+  <g clip-path="url(#pwcL)">
+    <rect width="48" height="48" fill="#0E171B"/>
+    <path d="M0 33H35.5V48H0Z" fill="#FFFFFF"/>
+    <path d="M35.5 33H48V48H35.5Z" fill="#55603F"/>
+    <path d="M24 10.5 12.5 33H35.5Z" fill="#12B5D6"/>
+    <path d="M24 11.5 46 1" stroke="#FFFFFF" stroke-width="3.6" stroke-linecap="round"/>
+  </g>
+</svg>
