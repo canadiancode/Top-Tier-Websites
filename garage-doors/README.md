@@ -45,7 +45,7 @@ Screenshots from every engine and size are saved to `test-results/screens/` (fol
 
 - Served by the Worker `toptierwebsites-garage-doors` (`wrangler.jsonc`, `worker/index.js`) from static assets staged in `.deploy/garage-doors/`.
 - Routes: `toptierwebsites.ca/garage-doors*` and `www.toptierwebsites.ca/garage-doors*` only. `www` and `http` are 301-redirected to `https://toptierwebsites.ca`. The domain root, `/robots.txt` and `/llms.txt` belong to the Worker that owns the domain root.
-- **Auto-deploy (to be connected):** a Cloudflare Workers Build on pushes to `main` with root directory `garage-doors`, build command `npm run build && node scripts/stage-deploy.mjs`, deploy command `npx wrangler deploy`, watch path `garage-doors/*`, and `NODE_VERSION=22`.
+- **Auto-deploy (connected):** a Cloudflare Workers Build on pushes to `main` with root directory `garage-doors`, build command `npm run build && node scripts/stage-deploy.mjs`, deploy command `npx wrangler deploy`, watch path `garage-doors/*`, and `NODE_VERSION=22`.
 - `npm run deploy` works for a manual deploy from your machine.
 
 ## SEO and AI discoverability
