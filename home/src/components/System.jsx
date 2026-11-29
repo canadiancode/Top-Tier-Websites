@@ -6,9 +6,15 @@ import { useScrollVar } from '../lib'
 // Which beat each tier of the mark belongs to: bottom rows = Found, middle = Chosen, top = Booked.
 const beatOf = (y) => (y >= 4 ? 0 : y >= 2 ? 1 : 2)
 const WINDOWS = [
-  [-1, 0.36],
-  [0.36, 0.68],
-  [0.68, 2],
+  [-1, 0.33],
+  [0.33, 0.66],
+  [0.66, 2],
+]
+// Where each beat's progress bar starts and finishes filling.
+const FILL = [
+  [0, 0.33],
+  [0.33, 0.66],
+  [0.66, 1],
 ]
 
 /**
@@ -30,8 +36,9 @@ export default function System() {
           {markCells().map((c, i) => {
             const beat = beatOf(c.y)
             const [a] = WINDOWS[beat]
-            // The Found tier is already standing when the stage arrives; the others build on scroll.
-            const t = beat === 0 ? -1 : a + 0.02 + rand(i + 4) * 0.2
+            // The bottom row of the Found tier is already standing when the stage arrives; every
+            // other row builds on scroll, so the stage is always moving while it is pinned.
+            const t = c.y === 5 ? -1 : Math.max(0, a) + 0.02 + rand(i + 4) * 0.22
             return (
               <i
                 key={i}
@@ -68,7 +75,7 @@ export default function System() {
 
         <div className="system__progress" aria-hidden="true">
           {SYSTEM.map((s, i) => (
-            <span key={s.word} style={{ '--a': WINDOWS[i][0] }}>
+            <span key={s.word} style={{ '--a': WINDOWS[i][0], '--f0': FILL[i][0], '--f1': FILL[i][1] }}>
               {s.word}
             </span>
           ))}

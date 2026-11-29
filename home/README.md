@@ -48,7 +48,9 @@ The Work section, the footer and the root `robots.txt` / `llms.txt` come from `W
 
 ## Hero object
 
-The hero shows the Top Tier mark built in voxels with three.js: three tiers stepping up, carrying a service van, a storefront and a map pin. The blocks drop in and assemble on load, the top tier restacks every few seconds, and the object tilts toward the pointer. three.js loads after the page hydrates, so it never delays the first paint. With reduced motion the finished build stands still. Without WebGL or JavaScript, the still render `public/media/hero-object.png` shows instead. After changing `src/heroScene.js`, run `npm run dev` and then `node scripts/make-hero-poster.mjs` to refresh that still.
+The hero is a voxel building made with three.js (`src/heroScene.js`). One fixed set of blocks keeps getting rebuilt in a seamless loop: a house, then an apartment block, then a commercial building, then the house again. Nothing ever disappears. Blocks the current building doesn't need sit on a supply pallet beside it, so every change looks like construction: blocks lift off the pallet into the next building, or come down and stack back. The loop is a pure function of time, so it repeats exactly. Loose blocks drift around the lot and may float past the green panel's edges; they stay inside the visible width at every screen size.
+
+three.js loads after the page hydrates, so it never delays the first paint. The scene starts on the finished house, which is also the still image `public/media/hero-object.png` shown before three.js loads and for visitors without WebGL or JavaScript. With reduced motion, the house stands still. After changing the scene, run `npm run dev`, then `node scripts/make-hero-poster.mjs` to refresh the still.
 
 ## Brand
 

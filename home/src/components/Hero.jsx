@@ -19,7 +19,9 @@ export default function Hero() {
         </a>
       </div>
 
-      <div className="hero__band cut cut--tr" data-tone="green">
+      <div className="hero__band" data-tone="green">
+        {/* The chamfered green field is its own layer, so the 3D object can float past its edges. */}
+        <div className="hero__ground cut cut--tr" aria-hidden="true" />
         <PixelField
           className="hero__pixels hero__pixels--l"
           cols={8}
@@ -55,7 +57,7 @@ export default function Hero() {
           </div>
         </div>
 
-        <div className="hero__visual enter-open" style={{ '--d': '0.2s' }}>
+        <div className="hero__visual enter-fade" style={{ '--d': '0.2s' }}>
           <HeroObject />
         </div>
       </div>

@@ -1,19 +1,21 @@
-// The hero object: the Top Tier mark built in voxels, assembled block by block.
-// Three tiers step up like the logo, and each carries one part of a service business:
-//   tier 1  a service van        (out on the job)
-//   tier 2  a storefront         (looking established: Chosen)
-//   tier 3  the orange top tier  with a map pin above it (Found, and Booked at the top)
-// Loaded lazily from Hero.jsx so three.js never blocks the first paint.
+// The hero object: a voxel building that keeps getting rebuilt.
+// One fixed pool of blocks morphs house → apartment → commercial building → house, forever.
+// Nothing ever disappears: blocks the current building doesn't need sit stacked on a supply
+// pallet beside it, so every change reads as construction. Blocks lift off the pallet into the
+// next building, or are taken down and stacked back. The loop is a pure function of time,
+// so it repeats seamlessly. Loaded lazily from HeroObject.jsx so three.js never blocks first paint.
 import * as THREE from 'three'
 
 const C = {
   paper: '#F3EEE4',
   fog: '#E4DED1',
   green: '#0B4F3A',
-  green2: '#16774F',
   green3: '#2A8F64',
   orange: '#FF5B1A',
+  orangeDeep: '#E5501A',
   black: '#10110E',
+  stockA: '#2B8D63',
+  stockB: '#36A171',
 }
 
 /** Deterministic pseudo-random, matching src/brand.js. */
@@ -22,46 +24,77 @@ const rand = (seed) => {
   return s - Math.floor(s)
 }
 
-/** Build the voxel list: { x, y, z, color, group } in grid units. */
-function buildVoxels() {
+/* ---------- The three buildings, as voxel lists ---------- */
+
+/** Outer shell of a box (walls only), one layer per y. */
+function shell(out, x0, x1, z0, z1, y0, y1, color) {
+  for (let y = y0; y < y1; y++)
+    for (let x = x0; x < x1; x++)
+      for (let z = z0; z < z1; z++) {
+        if (x !== x0 && x !== x1 - 1 && z !== z0 && z !== z1 - 1) continue
+        out.push({ x, y, z, color: color(x, y, z) })
+      }
+}
+/** A solid slab one block thick. */
+function slab(out, x0, x1, z0, z1, y, color) {
+  for (let x = x0; x < x1; x++) for (let z = z0; z < z1; z++) out.push({ x, y, z, color: color(x, y, z) })
+}
+
+// A small house: walls, door, windows, a stepped orange roof and a chimney.
+function house() {
   const v = []
-  const add = (x, y, z, color, group = 'body') => v.push({ x, y, z, color, group })
-  const box = (x0, x1, y0, y1, z0, z1, color, group) => {
-    for (let x = x0; x < x1; x++) for (let y = y0; y < y1; y++) for (let z = z0; z < z1; z++) add(x, y, z, typeof color === 'function' ? color(x, y, z) : color, group)
-  }
-  const D = 6 // depth of every tier
-
-  // The three tiers (the mark: full width, right two-thirds, right third), lighter as they climb.
-  const tierTone = (base, top) => (x, y) => (y % 2 === 1 ? top : base)
-  box(0, 12, 0, 2, 0, D, tierTone('#1A6B4C', '#22805A'), 'tier1')
-  box(4, 12, 2, 4, 0, D, tierTone('#2B8D63', '#36A171'), 'tier2')
-  box(8, 12, 4, 6, 0, D, tierTone('#E5501A', C.orange), 'tier3')
-
-  // Tier 1 (top at y=2): a service van at the front edge, stripe along its side, windscreen forward.
-  box(0, 3, 3, 5, 2, 5, (x, y) => (y === 3 ? C.orange : C.paper), 'van')
-  box(0, 3, 5, 6, 2, 5, C.paper, 'van')
-  box(3, 4, 3, 5, 2, 5, (x, y) => (y === 4 ? C.black : C.paper), 'van')
-  for (const x of [0, 3]) for (const z of [2, 4]) add(x, 2, z, C.black, 'wheels')
-
-  // Tier 2 (top at y=4): a storefront facing out, door, lit windows, striped awning over the front.
-  box(4, 8, 4, 7, 2, 5, (x, y, z) => {
-    if (z === 4 && x === 5 && y < 6) return C.black // door
-    if (z === 4 && y === 5 && (x === 4 || x === 7)) return C.green3 // windows
+  shell(v, 1, 7, 2, 6, 0, 3, (x, y, z) => {
+    if (z === 5 && x === 3 && y < 2) return C.black // door
+    if (y === 1 && ((z === 5 && x === 5) || (x === 6 && (z === 3 || z === 4)) || (x === 1 && z === 3))) return C.green3 // windows
     return C.paper
-  }, 'shop')
-  box(4, 8, 7, 8, 2, 5, C.black, 'shop') // roof line
-  box(4, 8, 6, 7, 5, 6, (x) => (x % 2 === 0 ? C.orange : C.paper), 'awning')
-
-  // Tier 3 (top, orange): a map pin hovering above it.
-  const pin = ['.###.', '#####', '##o##', '#####', '.###.', '..#..', '..#..']
-  pin.forEach((row, r) =>
-    [...row].forEach((c, i) => {
-      if (c === '.') return
-      add(7.5 + i, 13.5 - r, 2.5, c === 'o' ? C.orange : C.paper, 'pin')
-    }),
-  )
+  })
+  const roof = (x, y) => ((x + y) % 2 ? C.orange : C.orangeDeep)
+  slab(v, 1, 7, 2, 6, 3, roof)
+  slab(v, 2, 6, 2, 6, 4, roof)
+  slab(v, 3, 5, 2, 6, 5, roof)
+  v.push({ x: 5, y: 5, z: 3, color: C.black }, { x: 5, y: 6, z: 3, color: C.black }) // chimney
   return v
 }
+
+// An apartment block: eight floors, window rows, a black roof and a rooftop box.
+function apartment() {
+  const v = []
+  shell(v, 1, 6, 1, 6, 0, 8, (x, y, z) => {
+    const front = z === 5
+    const side = x === 5
+    if (y === 0) return front && x === 3 ? C.black : C.fog // lobby + door
+    const corner = (front && (x === 1 || x === 5)) || (side && (z === 1 || z === 5))
+    if (corner) return C.paper
+    if ((front || side) && y % 2 === 1) return front && x === 3 ? C.orange : C.green3 // windows, orange balconies
+    return C.paper
+  })
+  slab(v, 1, 6, 1, 6, 8, () => C.black)
+  slab(v, 2, 4, 2, 4, 9, () => C.orange)
+  return v
+}
+
+// A commercial building: glass curtain wall, an orange entrance floor and an orange crown.
+function commercial() {
+  const v = []
+  shell(v, 0, 7, 1, 6, 0, 10, (x, y, z) => {
+    const front = z === 5
+    const side = x === 6
+    if (y === 0) return front && x >= 2 && x <= 4 ? C.black : C.orange // entrance
+    if (y === 9) return C.orange // crown
+    const col = front ? x : side ? z : x + z
+    return col % 2 === 0 ? C.black : C.green3 // mullions and glass
+  })
+  slab(v, 0, 7, 1, 6, 10, () => C.black)
+  return v
+}
+
+// Build order inside each building: bottom layer first, shuffled within a layer.
+const ordered = (list) =>
+  list
+    .map((b, i) => ({ ...b, k: b.y + rand(i * 7 + b.x * 3 + b.z) * 0.9 }))
+    .sort((a, b) => a.k - b.k)
+
+/* ---------- Scene ---------- */
 
 export function createHeroScene(container, { reduced = false } = {}) {
   const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'low-power' })
@@ -74,21 +107,14 @@ export function createHeroScene(container, { reduced = false } = {}) {
   const scene = new THREE.Scene()
   const camera = new THREE.OrthographicCamera(-1, 1, 1, -1, 0.1, 200)
   camera.position.set(-11, 17, 30)
-  camera.lookAt(0, 6.6, 0)
+  camera.lookAt(0, 4.6, 0)
 
-  // Light: a warm key from the upper left, cool fill from the band's green.
   scene.add(new THREE.HemisphereLight('#FFF6EA', '#0B4F3A', 1.35))
   const key = new THREE.DirectionalLight('#FFFFFF', 1.9)
   key.position.set(-16, 28, 20)
   key.castShadow = true
   key.shadow.mapSize.set(1024, 1024)
-  const sc = key.shadow.camera
-  sc.left = -16
-  sc.right = 16
-  sc.top = 16
-  sc.bottom = -16
-  sc.near = 1
-  sc.far = 80
+  Object.assign(key.shadow.camera, { left: -16, right: 16, top: 16, bottom: -16, near: 1, far: 90 })
   key.shadow.bias = -0.0008
   key.shadow.normalBias = 0.02
   scene.add(key)
@@ -96,69 +122,89 @@ export function createHeroScene(container, { reduced = false } = {}) {
   const world = new THREE.Group()
   scene.add(world)
 
-  // A soft shadow catcher under the object so it sits on the band.
-  const ground = new THREE.Mesh(new THREE.PlaneGeometry(60, 60), new THREE.ShadowMaterial({ opacity: 0.28 }))
+  const ground = new THREE.Mesh(new THREE.PlaneGeometry(80, 80), new THREE.ShadowMaterial({ opacity: 0.28 }))
   ground.rotation.x = -Math.PI / 2
-  ground.position.y = -0.5
+  ground.position.y = -2.5
   ground.receiveShadow = true
   scene.add(ground)
 
-  const voxels = buildVoxels()
-  // Centre the build on the origin.
-  const cx = 5.5
-  const cz = 2.5
+  // Centre the lot (x -1..12, z 0..6) on the origin.
+  const CX = 5.5
+  const CZ = 3
   const geo = new THREE.BoxGeometry(0.94, 0.94, 0.94)
   const mat = new THREE.MeshLambertMaterial({ color: '#ffffff' })
-  const mesh = new THREE.InstancedMesh(geo, mat, voxels.length)
+
+  // The lot: a two-layer plinth, the same greens as the brand mark's tiers.
+  const lot = []
+  for (let x = -1; x < 13; x++) for (let z = 0; z < 7; z++) for (const y of [-2, -1]) lot.push({ x, y, z, color: y === -1 ? '#1A6B4C' : C.green })
+  const lotMesh = new THREE.InstancedMesh(geo, mat, lot.length)
+  lotMesh.castShadow = true
+  lotMesh.receiveShadow = true
+  const col = new THREE.Color()
+  const dummy = new THREE.Object3D()
+  lot.forEach((b, i) => {
+    dummy.position.set(b.x - CX, b.y, b.z - CZ)
+    dummy.updateMatrix()
+    lotMesh.setMatrixAt(i, dummy.matrix)
+    lotMesh.setColorAt(i, col.set(b.color))
+  })
+  world.add(lotMesh)
+
+  // Every state places the whole pool: building blocks first, the rest on the pallet.
+  const STATES = [ordered(house()), ordered(apartment()), ordered(commercial())]
+  const POOL = Math.max(...STATES.map((s) => s.length))
+  const PALLET = { x: 8, z: 1, w: 5, d: 5 } // stock stacks on the lot beside the building
+  const palletSlot = (s) => {
+    const layer = Math.floor(s / (PALLET.w * PALLET.d))
+    const idx = s % (PALLET.w * PALLET.d)
+    return { x: PALLET.x + (idx % PALLET.w), y: layer, z: PALLET.z + Math.floor(idx / PALLET.w) }
+  }
+  const pos = STATES.map((list) =>
+    Array.from({ length: POOL }, (_, i) => {
+      // Spare blocks: the highest pool indices sit at the bottom of the pallet, so the blocks a
+      // bigger building needs next are always the ones on top.
+      const b = i < list.length ? list[i] : palletSlot(POOL - 1 - i)
+      return new THREE.Vector3(b.x - CX, b.y, b.z - CZ)
+    }),
+  )
+  const cols = STATES.map((list) =>
+    Array.from({ length: POOL }, (_, i) => new THREE.Color(i < list.length ? list[i].color : (POOL - 1 - i) % 2 ? C.stockA : C.stockB)),
+  )
+
+  const mesh = new THREE.InstancedMesh(geo, mat, POOL)
   mesh.castShadow = true
   mesh.receiveShadow = true
   mesh.instanceMatrix.setUsage(THREE.DynamicDrawUsage)
-  const col = new THREE.Color()
-  voxels.forEach((v, i) => mesh.setColorAt(i, col.set(v.color)))
+  for (let i = 0; i < POOL; i++) mesh.setColorAt(i, cols[0][i])
   world.add(mesh)
 
-  // Build order: tier by tier, bottom to top, so it assembles like a construction.
-  const ORDER = { tier1: 0, wheels: 0.55, van: 0.7, tier2: 0.9, shop: 1.45, awning: 1.8, tier3: 1.6, pin: 2.2 }
-  voxels.forEach((v, i) => {
-    v.delay = ORDER[v.group] + (v.y % 2) * 0.12 + rand(i + 1) * 0.35
-    v.home = new THREE.Vector3(v.x - cx, v.y, v.z - cz)
-  })
-
-  // Loose pixels drifting around the object, the same cells as the page's pixel fields.
+  // A few loose blocks drifting around the lot, like the page's pixel fields.
   const loose = []
   const looseGeo = new THREE.BoxGeometry(0.6, 0.6, 0.6)
-  const looseColors = [C.orange, C.paper, C.green2, C.green3]
-  for (let i = 0; i < 14; i++) {
+  const looseColors = [C.orange, C.paper, C.stockA, C.green3]
+  for (let i = 0; i < 10; i++) {
     const m = new THREE.Mesh(looseGeo, new THREE.MeshLambertMaterial({ color: looseColors[i % looseColors.length] }))
-    const a = rand(i * 3 + 7) * Math.PI * 2
-    const r = 8 + rand(i * 5 + 2) * 4
-    m.userData = { a, r, y: 2 + rand(i * 11) * 10, s: 0.15 + rand(i * 13) * 0.25, ph: rand(i * 17) * 6 }
+    m.userData = { a: rand(i * 3 + 7) * Math.PI * 2, r: 9 + rand(i * 5 + 2) * 3.5, y: 2 + rand(i * 11) * 10, s: 0.15 + rand(i * 13) * 0.25, ph: rand(i * 17) * 6 }
     m.castShadow = true
     world.add(m)
     loose.push(m)
   }
 
-  // Fit the camera to the container.
-  const VIEW = 8.6 // half-height of the view in world units
-  let w = 1
-  let h = 1
+  // Fit the orthographic camera to the container.
+  const VIEW = 8.3
   const resize = () => {
-    w = Math.max(1, container.clientWidth)
-    h = Math.max(1, container.clientHeight)
+    const w = Math.max(1, container.clientWidth)
+    const h = Math.max(1, container.clientHeight)
     renderer.setSize(w, h, false)
     const aspect = w / h
     const half = aspect < 1 ? VIEW / aspect : VIEW
-    camera.left = -half * aspect
-    camera.right = half * aspect
-    camera.top = half
-    camera.bottom = -half
+    Object.assign(camera, { left: -half * aspect, right: half * aspect, top: half, bottom: -half })
     camera.updateProjectionMatrix()
   }
   resize()
   const ro = new ResizeObserver(resize)
   ro.observe(container)
 
-  // Pointer tilts the object a little.
   const pointer = { x: 0, y: 0, tx: 0, ty: 0 }
   const onPointer = (e) => {
     const r = container.getBoundingClientRect()
@@ -167,51 +213,75 @@ export function createHeroScene(container, { reduced = false } = {}) {
   }
   window.addEventListener('pointermove', onPointer, { passive: true })
 
-  const dummy = new THREE.Object3D()
-  const easeOutBack = (t) => {
-    const c1 = 1.4
-    const c3 = c1 + 1
-    return 1 + c3 * Math.pow(t - 1, 3) + c1 * Math.pow(t - 1, 2)
-  }
-  const BUILD = 0.7 // seconds per voxel drop
-  const CYCLE = 11 // the orange top tier and the pin rebuild every CYCLE seconds
+  /* ---------- Timeline: intro once, then a seamless loop ---------- */
+  const INTRO = 2.4 // drop-in of the house + stocked pallet (only reached when seeking below INTRO)
+  const HOLD = 2.6 // each building stands this long
+  const MOVE = 3.8 // and takes this long to become the next
+  const STEP = HOLD + MOVE
+  const LOOP = STEP * STATES.length
+  const DUR = 0.7 // one block's flight
+  const smooth = (p) => p * p * (3 - 2 * p)
+  const easeOutBack = (p) => 1 + 2.4 * Math.pow(p - 1, 3) + 1.4 * Math.pow(p - 1, 2)
+  const tmp = new THREE.Color()
 
   const place = (t) => {
-    voxels.forEach((v, i) => {
-      let local = t - v.delay
-      // After the first build, the top tier and pin lift and restack on a loop.
-      if (t > 4 && (v.group === 'tier3' || v.group === 'pin')) {
-        const c = (t - 4) % CYCLE
-        if (c > CYCLE - 1.1) local = -((c - (CYCLE - 1.1)) / 1.1) * BUILD // lifting away
-        else if (c < 2) local = c - (v.delay - ORDER[v.group]) * 0.6 // dropping back
+    // Loose blocks orbit inside the visible width at any screen size.
+    const maxR = Math.max(5, camera.right - 1.4)
+    if (t < INTRO) {
+      for (let i = 0; i < POOL; i++) {
+        const delay = (i / POOL) * (INTRO - 0.8) + rand(i + 3) * 0.2
+        const p = Math.min(1, Math.max(0, (t - delay) / 0.7))
+        dummy.position.copy(pos[0][i])
+        dummy.position.y += (1 - Math.min(1, easeOutBack(p))) * 8
+        dummy.rotation.set(0, 0, 0)
+        dummy.scale.setScalar(p <= 0 ? 0.0001 : Math.min(1, 0.35 + p))
+        dummy.updateMatrix()
+        mesh.setMatrixAt(i, dummy.matrix)
+        mesh.setColorAt(i, cols[0][i])
       }
-      const p = Math.min(1, Math.max(0, local / BUILD))
-      const e = p <= 0 ? 0 : easeOutBack(p)
-      dummy.position.copy(v.home)
-      dummy.position.y += (1 - Math.min(1, e)) * 7
-      if (v.group === 'pin') dummy.position.y += Math.sin(t * 1.6) * 0.25
-      const s = p <= 0 ? 0.0001 : Math.min(1, 0.3 + p)
-      dummy.scale.setScalar(s)
-      dummy.rotation.set(0, 0, 0)
-      dummy.updateMatrix()
-      mesh.setMatrixAt(i, dummy.matrix)
-    })
+    } else {
+      const tau = (t - INTRO) % LOOP
+      const stage = Math.floor(tau / STEP)
+      const from = stage
+      const to = (stage + 1) % STATES.length
+      const local = tau - stage * STEP - HOLD // < 0 while the building holds
+      const growing = STATES[to].length >= STATES[from].length
+      for (let i = 0; i < POOL; i++) {
+        // Growing: bottom blocks move first. Shrinking: the top comes down first.
+        const f = i / POOL
+        const delay = (growing ? f : 1 - f) * (MOVE - DUR) * 0.88 + rand(i * 5 + stage) * (MOVE - DUR) * 0.12
+        const p = local <= 0 ? 0 : smooth(Math.min(1, Math.max(0, (local - delay) / DUR)))
+        const a = pos[from][i]
+        const b = pos[to][i]
+        dummy.position.lerpVectors(a, b, p)
+        const dist = a.distanceTo(b)
+        if (dist > 0.01) dummy.position.y += Math.sin(Math.PI * p) * (1 + dist * 0.12)
+        dummy.rotation.set(0, Math.sin(Math.PI * p) * 0.3, 0)
+        dummy.scale.setScalar(1)
+        dummy.updateMatrix()
+        mesh.setMatrixAt(i, dummy.matrix)
+        // Colour changes in a short window mid-flight, so blocks never pass through muddy in-betweens.
+        const cp = Math.min(1, Math.max(0, (p - 0.42) / 0.16))
+        mesh.setColorAt(i, tmp.copy(cols[from][i]).lerp(cols[to][i], cp))
+      }
+    }
     mesh.instanceMatrix.needsUpdate = true
+    mesh.instanceColor.needsUpdate = true
+
     loose.forEach((m) => {
       const d = m.userData
-      const a = d.a + t * d.s * 0.4
-      m.position.set(Math.cos(a) * d.r, d.y + Math.sin(t * d.s * 2 + d.ph) * 0.8, Math.sin(a) * d.r)
+      const ang = d.a + t * d.s * 0.4
+      const r = Math.min(d.r, maxR)
+      m.position.set(Math.cos(ang) * r, d.y + Math.sin(t * d.s * 2 + d.ph) * 0.8, Math.sin(ang) * r)
       m.rotation.set(t * d.s, t * d.s * 1.3, 0)
-      const appear = Math.min(1, Math.max(0, (t - 1.2 - d.ph * 0.2) / 0.8))
-      m.scale.setScalar(Math.max(0.0001, appear))
+      m.scale.setScalar(Math.max(0.0001, Math.min(1, (t - 0.8 - d.ph * 0.15) / 0.8)))
     })
   }
 
-  const BASE_ANGLE = 0.05
   const frame = (t) => {
     pointer.x += (pointer.tx - pointer.x) * 0.05
     pointer.y += (pointer.ty - pointer.y) * 0.05
-    world.rotation.y = BASE_ANGLE + Math.sin(t * 0.25) * 0.18 + pointer.x * 0.22
+    world.rotation.y = 0.05 + Math.sin(t * 0.25) * 0.16 + pointer.x * 0.2
     world.rotation.x = pointer.y * 0.05
     place(t)
     renderer.render(scene, camera)
@@ -220,10 +290,9 @@ export function createHeroScene(container, { reduced = false } = {}) {
   let raf = 0
   let running = false
   let start = 0
-  let elapsedBefore = 0
+  let elapsed = 0
   const loop = (now) => {
-    const t = elapsedBefore + (now - start) / 1000
-    frame(t)
+    frame(elapsed + (now - start) / 1000)
     raf = requestAnimationFrame(loop)
   }
   const play = () => {
@@ -236,21 +305,27 @@ export function createHeroScene(container, { reduced = false } = {}) {
     if (!running) return
     running = false
     cancelAnimationFrame(raf)
-    elapsedBefore += (performance.now() - start) / 1000
+    elapsed += (performance.now() - start) / 1000
   }
 
-  if (reduced) frame(6) // the finished build, standing still
-  else {
-    frame(0)
-    play()
-  }
+  // Start on the finished house, which is also the still poster shown before three.js loads,
+  // so the hand-off is seamless. Reduced motion: the house simply stands still.
+  elapsed = INTRO
+  frame(INTRO)
+  play()
   container.dataset.ready = 'true'
 
-  // Only animate while visible.
   const io = new IntersectionObserver(([e]) => (e.isIntersecting ? play() : pause()), { threshold: 0.01 })
   io.observe(container)
   const onVis = () => (document.hidden ? pause() : play())
   document.addEventListener('visibilitychange', onVis)
+
+  // Exposed for the poster script and tests: jump the timeline to a moment.
+  container.__heroSeek = (t) => {
+    pause()
+    elapsed = t
+    frame(t)
+  }
 
   return {
     destroy() {
@@ -267,6 +342,7 @@ export function createHeroScene(container, { reduced = false } = {}) {
       ground.material.dispose()
       renderer.dispose()
       renderer.domElement.remove()
+      delete container.__heroSeek
     },
   }
 }
