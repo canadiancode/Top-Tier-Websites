@@ -1,0 +1,21 @@
+// Static site served at https://toptierwebsites.ca/excavation/ by a Cloudflare Worker (worker/index.js + static assets).
+// `npm run deploy` builds, stages dist/ into .deploy/excavation/, and runs `wrangler deploy`.
+// The domain root (/, /robots.txt, /llms.txt) belongs to the domain-root Worker, so this one only claims /excavation*.
+{
+  "name": "toptierwebsites-excavation",
+  "main": "worker/index.js",
+  "compatibility_date": "2026-11-01",
+  "assets": {
+    "directory": "./.deploy",
+    "binding": "ASSETS",
+    "run_worker_first": true,
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "none"
+  },
+  "routes": [
+    { "pattern": "toptierwebsites.ca/excavation*", "zone_name": "toptierwebsites.ca" },
+    { "pattern": "www.toptierwebsites.ca/excavation*", "zone_name": "toptierwebsites.ca" }
+  ],
+  "workers_dev": true,
+  "observability": { "enabled": true }
+}

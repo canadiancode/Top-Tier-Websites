@@ -1,0 +1,358 @@
+import { useRef, useState } from 'react'
+import { AnimatePresence, motion, useScroll, useTransform } from 'framer-motion'
+import { Check, MapPin, Plus, Quote } from 'lucide-react'
+import { BUSINESS, MEDIA } from '../config'
+import { CITIES, FAQS, PLANS, STANDARDS, TESTIMONIALS } from '../content'
+import { BgVideo, EASE, useQuote, useSmoothScroll } from '../lib'
+import { Button, MaskHeading, Reveal } from './ui'
+
+/* ---------- Plans ---------- */
+export function Plans() {
+  const { setPrefill } = useQuote()
+  const { scrollTo } = useSmoothScroll()
+  const choose = (plan) => (e) => {
+    e.preventDefault()
+    setPrefill((p) => ({ ...p, plan, _t: Date.now() }))
+    scrollTo('#quote')
+  }
+
+  return (
+    <section className="plans section" id="pricing" aria-labelledby="plans-title">
+      <div className="container">
+        <div className="plans__head">
+          <MaskHeading className="h2" id="plans-title" lines={['Two ways to price', 'a dig. Both in', 'writing.']} />
+          <Reveal delay={0.15}>
+            <p className="plans__intro">
+              Dirt work goes over budget when the scope is vague. So we write it down: what gets dug, how deep, where the
+              soil goes, and what happens if the ground surprises us.
+            </p>
+          </Reveal>
+        </div>
+
+        <div className="plans__grid">
+          {PLANS.map((p, i) => (
+            <motion.article
+              key={p.id}
+              className={`plan ${p.featured ? 'plan--featured' : ''}`}
+              initial={{ opacity: 0, y: 60 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: '0px 0px -10% 0px' }}
+              transition={{ duration: 1, ease: EASE, delay: i * 0.12 }}
+            >
+              <div className="plan__core">
+                <header className="plan__top">
+                  <h3 className="plan__name">{p.name}</h3>
+                  {p.featured && <span className="plan__badge">Most jobs</span>}
+                </header>
+                <p className="plan__tagline">{p.tagline}</p>
+                <p className="plan__summary">{p.summary}</p>
+                <ul className="plan__features">
+                  {p.features.map((f) => (
+                    <li key={f}>
+                      <span className="plan__check" aria-hidden="true">
+                        <Check size={14} strokeWidth={2.25} />
+                      </span>
+                      {f}
+                    </li>
+                  ))}
+                </ul>
+                <Button
+                  href="#quote"
+                  onClick={choose(p.name)}
+                  variant={p.featured ? 'light' : 'primary'}
+                  className="plan__cta"
+                >
+                  {p.cta}
+                </Button>
+              </div>
+            </motion.article>
+          ))}
+        </div>
+      </div>
+    </section>
+  )
+}
+
+/* ---------- Standards ---------- */
+export function Standards() {
+  const ref = useRef(null)
+  const { scrollYProgress } = useScroll({ target: ref, offset: ['start end', 'end start'] })
+  const y = useTransform(scrollYProgress, [0, 1], ['-10%', '10%'])
+
+  return (
+    <section ref={ref} className="standards" aria-labelledby="standards-title">
+      <motion.div className="standards__media" style={{ y }}>
+        <BgVideo media={MEDIA.bucket} className="standards__video" />
+      </motion.div>
+      <div className="standards__shade" aria-hidden="true" />
+      <div className="container standards__inner">
+        <MaskHeading
+          className="h2 standards__title"
+          id="standards-title" lines={['What builders notice', 'after one dig with us.']}
+        />
+        <dl className="standards__list">
+          {STANDARDS.map((s, i) => (
+            <Reveal key={s.title} delay={i * 0.08} className="standard">
+              <dt>{s.title}</dt>
+              <dd>{s.body}</dd>
+            </Reveal>
+          ))}
+        </dl>
+      </div>
+    </section>
+  )
+}
+
+/* ---------- Coverage ---------- */
+export function Coverage() {
+  return (
+    <section className="coverage section" id="coverage" aria-labelledby="coverage-title">
+      <div className="container">
+        <div className="coverage__head">
+          <MaskHeading className="h2" id="coverage-title" lines={['Machines across the', 'Lower Mainland.']} />
+          <Reveal delay={0.15}>
+            <p className="coverage__intro">
+              Crews and equipment move from our Richmond yard, Monday to Saturday. Lots on the North Shore slopes and in the
+              Fraser Valley lowlands each get the machine their soil calls for.
+            </p>
+          </Reveal>
+        </div>
+
+        <div className="coverage__grid">
+          <ul className="coverage__cities">
+            {CITIES.map((c, i) => (
+              <motion.li
+                key={c}
+                initial={{ opacity: 0, x: -16 }}
+                whileInView={{ opacity: 1, x: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.7, ease: EASE, delay: i * 0.035 }}
+              >
+                <span className="coverage__dot" aria-hidden="true" />
+                {c}
+              </motion.li>
+            ))}
+          </ul>
+
+          <Reveal className="coverage__map" delay={0.1}>
+            <CoverageMap />
+            <a className="coverage__office" href={BUSINESS.mapsUrl} target="_blank" rel="noreferrer">
+              <span className="coverage__office-icon" aria-hidden="true">
+                <MapPin size={18} strokeWidth={1.75} />
+              </span>
+              <span>
+                <strong>Yard &amp; office</strong>
+                {BUSINESS.address.street}, {BUSINESS.address.city}, {BUSINESS.address.region}{' '}
+                {BUSINESS.address.postal}
+              </span>
+            </a>
+          </Reveal>
+        </div>
+      </div>
+    </section>
+  )
+}
+
+/* ---------- Service-area map: cities plotted from real coordinates ---------- */
+const MAP_W = 640
+const MAP_H = 477
+const BOUNDS = { west: -123.3, east: -122.54, north: 49.37, south: 49.0 }
+const project = ([lat, lon]) => [
+  ((lon - BOUNDS.west) / (BOUNDS.east - BOUNDS.west)) * MAP_W,
+  ((BOUNDS.north - lat) / (BOUNDS.north - BOUNDS.south)) * MAP_H,
+]
+const PX_PER_KM = MAP_W / ((BOUNDS.east - BOUNDS.west) * 111.32 * Math.cos((49.2 * Math.PI) / 180))
+const OFFICE = [49.1925, -123.158]
+const PLACES = [
+  ['Vancouver', [49.2827, -123.1207], 'r'],
+  ['Richmond', [49.1666, -123.1336], 'r'],
+  ['Burnaby', [49.2488, -122.9805], 'r'],
+  ['New Westminster', [49.2057, -122.911], 'l'],
+  ['North Vancouver', [49.32, -123.0724], 'r'],
+  ['West Vancouver', [49.3286, -123.1602], 'l'],
+  ['Coquitlam', [49.2838, -122.7932], 'r'],
+  ['Port Coquitlam', [49.2628, -122.7811], 'rb'],
+  ['Port Moody', [49.2849, -122.8678], 't'],
+  ['Surrey', [49.1913, -122.849], 'r'],
+  ['White Rock', [49.0253, -122.8026], 'r'],
+  ['Delta', [49.0847, -123.0587], 'r'],
+  ['Langley', [49.1044, -122.66], 'l'],
+  ['Maple Ridge', [49.2194, -122.5984], 'l'],
+]
+const LABEL = {
+  r: { dx: 10, dy: 4, anchor: 'start' },
+  l: { dx: -10, dy: 4, anchor: 'end' },
+  t: { dx: 0, dy: -12, anchor: 'middle' },
+  b: { dx: 0, dy: 20, anchor: 'middle' },
+  rb: { dx: 10, dy: 16, anchor: 'start' },
+}
+
+function CoverageMap() {
+  const [ox, oy] = project(OFFICE)
+  return (
+    <svg
+      className="cmap"
+      viewBox={`0 0 ${MAP_W} ${MAP_H}`}
+      role="img"
+      aria-label="Service area map: 14 Lower Mainland cities around the Richmond yard"
+    >
+      <defs>
+        <pattern id="cmap-grid" width="32" height="32" patternUnits="userSpaceOnUse">
+          <path d="M32 0H0V32" fill="none" className="cmap__grid" />
+        </pattern>
+      </defs>
+      <rect width={MAP_W} height={MAP_H} fill="url(#cmap-grid)" />
+      {[10, 20, 30].map((km, i) => (
+        <g key={km}>
+          <motion.circle
+            cx={ox}
+            cy={oy}
+            r={km * PX_PER_KM}
+            className="cmap__ring"
+            initial={{ pathLength: 0, opacity: 0 }}
+            whileInView={{ pathLength: 1, opacity: 1 }}
+            viewport={{ once: true }}
+            transition={{ duration: 1.6, ease: EASE, delay: 0.2 + i * 0.2 }}
+          />
+        </g>
+      ))}
+      {PLACES.map(([name, ll, pos], i) => {
+        const [x, y] = project(ll)
+        const l = LABEL[pos]
+        return (
+          <motion.g
+            key={name}
+            initial={{ opacity: 0, y: 8 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.7, ease: EASE, delay: 0.6 + i * 0.05 }}
+          >
+            <circle cx={x} cy={y} r="5" className="cmap__city" />
+            <text x={x + l.dx} y={y + l.dy} textAnchor={l.anchor} className="cmap__label">
+              {name}
+            </text>
+          </motion.g>
+        )
+      })}
+      <text x={MAP_W - 18} y="28" textAnchor="end" className="cmap__km">
+        Rings: 10, 20, 30 km from the yard
+      </text>
+      <circle cx={ox} cy={oy} r="16" className="cmap__office-halo" />
+      <circle cx={ox} cy={oy} r="7" className="cmap__office" />
+    </svg>
+  )
+}
+
+/* ---------- Testimonials (SAMPLE content, see content.js) ---------- */
+export function Testimonials() {
+  const trackRef = useRef(null)
+  return (
+    <section className="voices section section--frost" aria-labelledby="voices-title">
+      <div className="container voices__head">
+        <MaskHeading className="h2" id="voices-title" lines={['Builders and owners', 'on the ground.']} />
+        <Reveal delay={0.15}>
+          <p className="voices__intro">
+            A dig gets judged twice: when the foundation crew shows up to a clean, true grade, and when the neighbour’s
+            fence is still standing.
+          </p>
+        </Reveal>
+      </div>
+      <div className="voices__viewport" ref={trackRef}>
+        <motion.ul
+          className="voices__track"
+          drag="x"
+          dragConstraints={trackRef}
+          dragElastic={0.08}
+          aria-label="Client testimonials"
+        >
+          {TESTIMONIALS.map((t, i) => (
+            <motion.li
+              key={t.name}
+              className="voice"
+              initial={{ opacity: 0, y: 40 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.9, ease: EASE, delay: i * 0.08 }}
+            >
+              <Quote className="voice__mark" size={28} strokeWidth={1.25} aria-hidden="true" />
+              <blockquote>{t.quote}</blockquote>
+              <footer>
+                <span className="voice__avatar" aria-hidden="true">
+                  {t.name
+                    .split(' ')
+                    .map((n) => n[0])
+                    .join('')}
+                </span>
+                <span>
+                  <strong>{t.name}</strong>
+                  <span>{t.role}</span>
+                </span>
+              </footer>
+            </motion.li>
+          ))}
+        </motion.ul>
+      </div>
+      <p className="container voices__hint" aria-hidden="true">
+        Drag to read more
+      </p>
+    </section>
+  )
+}
+
+/* ---------- FAQ ---------- */
+export function FAQ() {
+  const [open, setOpen] = useState(0)
+  return (
+    <section className="faq section" id="faq" aria-labelledby="faq-title">
+      <div className="container faq__grid">
+        <div className="faq__aside">
+          <MaskHeading className="h2" id="faq-title" lines={['Questions,', 'answered.']} />
+          <Reveal delay={0.15}>
+            <p className="faq__intro">
+              Still unsure about something? Call <a href={BUSINESS.phoneHref}>{BUSINESS.phoneDisplay}</a> and you’ll talk to
+              someone who has run a machine, not a call centre.
+            </p>
+          </Reveal>
+        </div>
+        <div className="faq__list">
+          {FAQS.map((f, i) => {
+            const isOpen = open === i
+            return (
+              <Reveal key={f.q} delay={i * 0.05} className={`faq__item ${isOpen ? 'faq__item--open' : ''}`}>
+                <h3>
+                  <button
+                    aria-expanded={isOpen}
+                    aria-controls={`faq-${i}`}
+                    id={`faq-q-${i}`}
+                    onClick={() => setOpen(isOpen ? -1 : i)}
+                  >
+                    {f.q}
+                    <span className="faq__icon" aria-hidden="true">
+                      <Plus size={18} strokeWidth={1.75} />
+                    </span>
+                  </button>
+                </h3>
+                <AnimatePresence initial={false}>
+                  {isOpen && (
+                    <motion.div
+                      id={`faq-${i}`}
+                      role="region"
+                      aria-labelledby={`faq-q-${i}`}
+                      className="faq__answer"
+                      initial={{ height: 0, opacity: 0 }}
+                      animate={{ height: 'auto', opacity: 1 }}
+                      exit={{ height: 0, opacity: 0 }}
+                      transition={{ duration: 0.55, ease: EASE }}
+                    >
+                      <p>{f.a}</p>
+                    </motion.div>
+                  )}
+                </AnimatePresence>
+              </Reveal>
+            )
+          })}
+        </div>
+      </div>
+    </section>
+  )
+}

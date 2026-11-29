@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" role="img" aria-label="Excavation Company">
+  <title>Excavation Company</title>
+  <clipPath id="excTileD"><rect width="48" height="48" rx="12"/></clipPath>
+  <g clip-path="url(#excTileD)">
+    <rect width="48" height="48" fill="#2E261F"/>
+    <path d="M0 36H48V48H0Z" fill="#3A3027"/>
+    <path d="M8 0H40V9H34V18H29V27H19V18H14V9H8Z" fill="#C6F220"/>
+  </g>
+</svg>

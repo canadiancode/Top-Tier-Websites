@@ -1,0 +1,14 @@
+{
+  "name": "Excavation Company",
+  "short_name": "Excavation Co.",
+  "description": "Excavation, site prep, trenching, drainage and demolition across Metro Vancouver.",
+  "start_url": "/excavation/",
+  "scope": "/excavation/",
+  "display": "standalone",
+  "background_color": "#15110E",
+  "theme_color": "#15110E",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}
