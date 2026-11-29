@@ -2522,3 +2522,12 @@ a[href^="tel:"] {
     transition: none;
   }
 }
+
+/* Background videos never need native controls. iOS Safari draws a large play button over any inline
+   video that is paused (autoplay refused); hide it so the poster artwork shows cleanly. */
+video::-webkit-media-controls,
+video::-webkit-media-controls-start-playback-button,
+video::-webkit-media-controls-overlay-play-button {
+  display: none !important;
+  -webkit-appearance: none;
+}

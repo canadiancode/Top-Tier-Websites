@@ -44,7 +44,7 @@ Screenshots from every engine and size are saved to `test-results/screens/`. An 
 
 - Served by the Worker `toptierwebsites-landscaping` (`wrangler.jsonc`, `worker/index.js`) on the routes `toptierwebsites.ca/landscaping*` and `www.toptierwebsites.ca/landscaping*`. `www` and `http` 301-redirect to `https://toptierwebsites.ca`.
 - The domain root (`/`, `/robots.txt`, `/llms.txt`, `/favicon.ico`) belongs to another Worker in this repo; this one serves only `/landscaping/`.
-- **Auto-deploy (to be connected):** Cloudflare Workers Builds on pushes to `main`, root directory `landscaping`, Node 22, build command `npm run build && node scripts/stage-deploy.mjs`, deploy command `npx wrangler deploy`, build watch path `landscaping/*`.
+- **Auto-deploy (connected):** Cloudflare Workers Builds on pushes to `main`, root directory `landscaping`, Node 22, build command `npm run build && node scripts/stage-deploy.mjs`, deploy command `npx wrangler deploy`, build watch path `landscaping/*`.
 - `npm run deploy` works for a manual deploy from your machine.
 
 ## SEO and AI discoverability
