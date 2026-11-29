@@ -43,7 +43,7 @@ Screenshots from every engine and size are saved to `test-results/screens/`. An 
 
 - Served by the Worker `toptierwebsites-tile` (`wrangler.jsonc`, `worker/index.js`) on routes `toptierwebsites.ca/tile*` and `www.toptierwebsites.ca/tile*`. `www` and `http` are 301-redirected to `https://toptierwebsites.ca`.
 - The domain root (`/`, `/robots.txt`, `/llms.txt`, `/favicon.ico`) belongs to the domain-root Worker; this Worker never answers there.
-- **Auto-deploy (to be connected):** a Cloudflare Workers Build on pushes to `main` with root directory `tile`, build command `npm run build && node scripts/stage-deploy.mjs`, deploy command `npx wrangler deploy`, watch path `tile/*`, `NODE_VERSION=22`.
+- **Auto-deploy (connected):** a Cloudflare Workers Build on pushes to `main` with root directory `tile`, build command `npm run build && node scripts/stage-deploy.mjs`, deploy command `npx wrangler deploy`, watch path `tile/*`, `NODE_VERSION=22`.
 - `npm run deploy` works for a manual deploy from your machine.
 
 ## SEO and AI discoverability
