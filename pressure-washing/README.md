@@ -45,7 +45,7 @@ Re-running `scripts/brand-assets.mjs` or `scripts/grime-textures.mjs` overwrites
 
 - Served by the Worker `toptierwebsites-pressure-washing` (`wrangler.jsonc`, `worker/index.js`), routes `toptierwebsites.ca/pressure-washing*` and `www.toptierwebsites.ca/pressure-washing*`. `www` and `http` are 301-redirected to `https://toptierwebsites.ca`.
 - The domain root (`/`, `/robots.txt`, `/llms.txt`, `/favicon.ico`) belongs to the reference site's Worker, not this one.
-- **Auto-deploy (to be connected):** Workers Builds on `main`, root directory `pressure-washing`, build command `npm run build && node scripts/stage-deploy.mjs`, deploy command `npx wrangler deploy`, watch path `pressure-washing/*`, `NODE_VERSION=22`.
+- **Auto-deploy (connected):** Workers Builds on `main`, root directory `pressure-washing`, build command `npm run build && node scripts/stage-deploy.mjs`, deploy command `npx wrangler deploy`, watch path `pressure-washing/*`, `NODE_VERSION=22`.
 - `npm run deploy` works for a manual deploy from your machine.
 
 ## SEO and AI discoverability
