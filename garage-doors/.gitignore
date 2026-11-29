@@ -1,0 +1,11 @@
+node_modules
+dist
+dist-ssr
+.deploy
+.wrangler
+test-results
+playwright-report
+.impeccable/review
+.impeccable/mocks
+*.local
+.DS_Store
