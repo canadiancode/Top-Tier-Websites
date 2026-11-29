@@ -18,6 +18,9 @@ function FounderCharacter({ id, name }) {
     if (!el) return
     let scene
     let cancelled = false
+    // Fetch the character module in idle time after load, so it is ready before anyone scrolls here.
+    const idle = window.requestIdleCallback || ((fn) => setTimeout(fn, 2000))
+    const prefetch = idle(() => import('../founderScene.js').catch(() => {}))
     const start = () => {
       const probe = document.createElement('canvas')
       if (!(probe.getContext('webgl2') || probe.getContext('webgl'))) {
@@ -45,6 +48,7 @@ function FounderCharacter({ id, name }) {
     io.observe(el)
     return () => {
       cancelled = true
+      ;(window.cancelIdleCallback || clearTimeout)(prefetch)
       io.disconnect()
       scene?.destroy()
     }
