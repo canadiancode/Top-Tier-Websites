@@ -5,7 +5,7 @@ import { BUSINESS } from '../config'
 
 /**
  * Brand mark: a breaker handle switched to ON. A graphite tile holds a pale breaker slot;
- * the copper handle sits in the upper (on) position, with a copper seat line below it.
+ * the violet handle (an arc-flash nod) sits in the upper (on) position above a faint seat line.
  */
 export function Mark({ tone = 'dark', size = 34 }) {
   const onDark = tone === 'light'
@@ -13,7 +13,7 @@ export function Mark({ tone = 'dark', size = 34 }) {
     <svg viewBox="0 0 48 48" width={size} height={size} aria-hidden="true" className="mark">
       <rect width="48" height="48" rx="12" fill={onDark ? '#2A2E35' : '#17191D'} />
       <rect x="15" y="7" width="18" height="34" rx="6" fill="#F3F1EC" />
-      <rect x="19" y="11" width="10" height="14" rx="3" fill={onDark ? '#E2753A' : '#C2410C'} />
+      <rect x="19" y="11" width="10" height="14" rx="3" fill={onDark ? '#A78BFA' : '#6D28D9'} />
       <rect x="19" y="31" width="10" height="2.5" rx="1.25" fill="#17191D" opacity="0.28" />
     </svg>
   )

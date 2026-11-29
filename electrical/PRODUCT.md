@@ -45,7 +45,7 @@ The paperwork is the product: every regulated job runs panel → permit → insp
 - Address: 3211 Grant McConachie Way, Richmond, BC V7B 0A4, Canada.
 - Phone: 604-123-7669.
 - Email: placeholder `hello@electricalcompany.ca` (kept in `src/config.js`).
-- Visual direction: the standing direction for this repo, the category standard (premium service brand) executed at full craft. Quality bar: BrightView / Yellowstone Landscape composure with Stripe-level polish.
+- Visual direction: the standing direction for this repo, the category standard (premium service brand) executed at full craft. Quality bar: BrightView / Yellowstone Landscape composure with Stripe-level polish. Accent: electric violet #6D28D9 (#B69CFF on dark), chosen to stay distinct from the other sites in this repo.
 
 ## Evidence on Hand
 

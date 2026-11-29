@@ -2,10 +2,12 @@
 name: Electrical Company
 description: Cinematic, compliance-first electrical contractor site for homes, stratas and commercial properties in Metro Vancouver.
 colors:
-  copper: "#c2410c"
-  copper-hover: "#a8380a"
-  copper-soft: "#fbe5d8"
-  copper-glow: "#ff9a5c"
+  violet: "#6d28d9"
+  violet-hover: "#5b21b6"
+  violet-soft: "#ede5fd"
+  violet-glow: "#b69cff"
+  conductor: "#9a6040"
+  conductor-live: "#d39466"
   paper-bg: "#f6f5f2"
   surface: "#ffffff"
   tone: "#eeece7"
@@ -81,13 +83,13 @@ spacing:
   container: "1360px"
 components:
   button-primary:
-    backgroundColor: "{colors.copper}"
+    backgroundColor: "{colors.violet}"
     textColor: "{colors.surface}"
     rounded: "{rounded.pill}"
     padding: "8px 8px 8px 22px"
     height: "52px"
   button-primary-hover:
-    backgroundColor: "{colors.copper-hover}"
+    backgroundColor: "{colors.violet-hover}"
   button-light:
     backgroundColor: "{colors.surface}"
     textColor: "{colors.ink}"
@@ -96,8 +98,8 @@ components:
     backgroundColor: "{colors.ink}"
     textColor: "{colors.surface}"
   spec-pill:
-    backgroundColor: "{colors.copper-soft}"
-    textColor: "{colors.copper}"
+    backgroundColor: "{colors.violet-soft}"
+    textColor: "{colors.violet}"
     typography: "{typography.numeric}"
     rounded: "{rounded.pill}"
   energize-card:
@@ -120,7 +122,7 @@ components:
 
 **Creative North Star: "The Panel Directory"**
 
-The category standard for a premium trade contractor, executed at full craft. Two grounds alternate: a warm paper-white day field with graphite ink, and graphite night sections, solid or as full-bleed video plates shaded from the left and bottom. One copper accent, the colour of bare conductor, carries every action and every live value; on graphite it brightens to a copper glow rather than introducing a second hue.
+The category standard for a premium trade contractor, executed at full craft. Two grounds alternate: a warm paper-white day field with graphite ink, and graphite night sections, solid or as full-bleed video plates shaded from the left and bottom. One electric-violet accent, a nod to the colour of an arc flash, carries every action and every live value; on graphite it brightens to a violet glow rather than introducing a second hue. Copper appears only as metal: the bus bar and the conductors in the panel illustration.
 
 Credibility comes from process shown as UI: the hero promise ("Wired right. Permitted. Passed."), spec readouts set as tabular display numerals (200 A, 48 A, 2700 K), a breaker panel that energizes as you scroll, a paper permit tag that collects its sign-offs, and a sample closeout report with before/after load bars. Archivo is set heavy and slightly expanded (wdth 112) so headings read like an equipment nameplate; Instrument Sans carries body copy. Hairline rules everywhere echo a panel directory.
 
@@ -128,7 +130,7 @@ Motion is settled and singular: Lenis smooth scroll, mask-line heading reveals, 
 
 **Key Characteristics:**
 - Paper-white day sections alternating with graphite night sections and graphite-graded video.
-- A single copper accent for action, live state and spec values; copper glow on dark.
+- A single violet accent for action, live state and spec values; violet glow on dark. Copper only as conductor metal in the illustration.
 - Archivo display at 740–790 weight, wdth 112, tracking no tighter than -0.035em; Instrument Sans body.
 - Specs, amps, dates and times as tabular numerals, never adjectives.
 - Pill controls, 28px slab containers, hairline rules, soft negative-spread shadows.
@@ -137,10 +139,11 @@ Motion is settled and singular: Lenis smooth scroll, mask-line heading reveals, 
 ## Colors
 
 ### Primary
-- **Copper** (copper, #c2410c): primary buttons, required markers, focus rings, selection, open FAQ toggle, plan taglines, spec pills, marquee separators, intro rules, coverage dots, report "after" bar. White text on copper is 5.2:1.
-- **Pressed Copper** (copper-hover): primary button hover, with a copper-tinted lift shadow.
-- **Copper Wash** (copper-soft): tint behind spec pills and checkmarks, focus halos.
-- **Copper Glow** (copper-glow, #ff9a5c): copper on graphite. Process nodes, the energize rail and meter, energized breaker handles and live conductors, services progress bar, featured plan tagline.
+- **Arc Violet** (violet, #6d28d9): primary buttons, required markers, focus rings, selection, open FAQ toggle, plan taglines, spec pills, marquee separators, intro rules, coverage dots, report "after" bar, the logo handle. White on violet is 7.1:1; violet on paper is 6.5:1.
+- **Pressed Violet** (violet-hover, #5b21b6): primary button hover, with a violet-tinted lift shadow.
+- **Violet Wash** (violet-soft, #ede5fd): tint behind spec pills and checkmarks, focus halos (violet on wash is 5.8:1).
+- **Violet Glow** (violet-glow, #b69cff): violet on graphite (7.7:1 on graphite-800). Process nodes, the energize rail and meter, energized breaker handles, services progress bar, featured plan tagline, dark logo handle variant (#a78bfa).
+- **Conductor** (#9a6040) and **Live Conductor** (#d39466): metal only, for the bus bar and the new wires in the energize panel; never used for UI.
 
 ### Neutral
 - **Paper** (paper-bg), **Surface** (white), **Tone** and **Tone 2**: page ground, cards, toned sections (testimonials), FAQ toggle discs, photo note in the form.
@@ -150,7 +153,7 @@ Motion is settled and singular: Lenis smooth scroll, mask-line heading reveals, 
 - **Permit Paper** (#fffdf8): the permit tag only.
 
 ### Named Rules
-**The One Copper Rule.** Copper is the only accent hue. It marks action or live electrical state and never decorates.
+**The One Violet Rule.** Violet is the only accent hue. It marks action or live electrical state and never decorates. Copper in the panel illustration is material, not accent.
 
 **The Graded Plate Rule.** Video never sits raw behind text; every plate is shaded with graphite-950 gradients.
 
@@ -183,26 +186,26 @@ Tonal alternation first, then soft, wide, negative-spread shadows. Glass appears
 
 ## Shapes
 
-Pills for controls, 12px inputs, 28px slabs, 18px stacked service media, 10px permit tag. The mark is a 12/48-radius graphite tile with a pale breaker slot and a copper handle in the ON position.
+Pills for controls, 12px inputs, 28px slabs, 18px stacked service media, 10px permit tag. The mark is a 12/48-radius graphite tile with a pale breaker slot and a violet handle in the ON position.
 
 ## Components
 
 ### Energize sequence (signature)
-A graphite card holding: a status line (stage count, current stage name, "Sample" pill), the panel illustration (main 200 A, a copper bus, eleven existing circuits, three new ones), the permit tag, a calculated-demand meter (148 A of 200 A) and a five-segment rail. Scrolling the steps advances the stage: load calculated → permit filed (tag hangs in) → rough-in inspected (new breakers appear and conductors draw out through the knockouts) → final passed → energized (main and new breakers flip on in copper glow, conductors go live, tag reads Closed).
+A graphite card holding: a status line (stage count, current stage name, "Sample" pill), the panel illustration (main 200 A, a copper bus bar, eleven existing circuits, three new ones), the permit tag, a calculated-demand meter (148 A of 200 A) and a five-segment rail. Scrolling the steps advances the stage: load calculated → permit filed (tag hangs in) → rough-in inspected (new breakers appear and conductors draw out through the knockouts) → final passed → energized (main and new breakers flip on in violet glow, conductors brighten to live copper, tag reads Closed).
 
 ### Spec readouts
-Services carry a copper-on-wash spec pill; the pinned stage shows the active spec huge over the graded plate with a copper-glow progress bar.
+Services carry a violet-on-wash spec pill; the pinned stage shows the active spec huge over the graded plate with a violet-glow progress bar.
 
 ### Closeout report
 White document card: header with "Sample", before/after load bars (91% → 46% at peak), rows for scope, rough-in, final and BC Hydro reconnection, two photo tiles, and an emailed-at footnote.
 
 ### Buttons, chips, fields
-Primary copper pill with trailing icon disc; light variant on graphite. Chips are 42px pills that invert to graphite when selected. Inputs are 52px, 12px radius, copper focus halo; errors in red with a message below.
+Primary violet pill with trailing icon disc; light variant on graphite. Chips are 42px pills that invert to graphite when selected. Inputs are 52px, 12px radius, violet focus halo; errors in red with a message below.
 
 ## Do's and Don'ts
 
 ### Do
-- Reserve copper for action and live electrical state; use copper glow on graphite.
+- Reserve violet for action and live electrical state; use violet glow on graphite.
 - Shade every video plate before placing text on it.
 - Show specs and dates as tabular numerals.
 - Label illustrative evidence "Sample".

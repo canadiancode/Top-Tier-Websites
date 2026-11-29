@@ -57,4 +57,4 @@ Screenshots from every engine and size are saved to `test-results/screens/`. An 
 
 ## Brand
 
-The mark is `public/logo-mark.svg`: a breaker handle switched to ON, a copper handle in the upper position of a pale breaker slot on a graphite tile. There is a variant for dark backgrounds (`logo-mark-dark.svg`), lockups (`logo.png`, `logo-on-dark.png`), and the favicon set (`favicon.ico`, `favicon.svg`, `apple-touch-icon.png`, `icon-192/512.png`, `site.webmanifest`). Accent colour: copper `#C2410C` (glow `#FF9A5C` on dark).
+The mark is `public/logo-mark.svg`: a breaker handle switched to ON, a violet handle in the upper position of a pale breaker slot on a graphite tile. There is a variant for dark backgrounds (`logo-mark-dark.svg`), lockups (`logo.png`, `logo-on-dark.png`), and the favicon set (`favicon.ico`, `favicon.svg`, `apple-touch-icon.png`, `icon-192/512.png`, `site.webmanifest`). Accent colour: electric violet `#6D28D9` (hover `#5B21B6`; `#B69CFF` on dark; logo handle on dark `#A78BFA`), a nod to an arc flash.
