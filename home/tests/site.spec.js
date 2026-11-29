@@ -62,8 +62,8 @@ test.describe('Top Tier Websites home page', () => {
     const hidden = await page.evaluate(() => [...document.querySelectorAll('.reveal')].filter((el) => !el.classList.contains('is-in')).length)
     expect(hidden, 'content blocks never revealed').toBe(0)
 
-    // The founders' portraits resolve from pixels to the photo.
-    await expect(page.locator('.portrait canvas.is-done')).toHaveCount(2, { timeout: 12000 })
+    // The founders appear as their block characters (animated, or the still where WebGL is missing).
+    for (const c of await page.locator('.character').all()) await expect(c).toHaveAttribute('data-ready', /^(true|fallback)$/, { timeout: 12000 })
 
     await page.evaluate(() => window.scrollTo(0, 0))
     await page.waitForTimeout(600)

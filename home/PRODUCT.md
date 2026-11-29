@@ -47,8 +47,9 @@ A designer and a developer who build every site by hand as fast, prerendered cod
 ## Evidence on Hand
 
 - Founders:
-  - Kevin, developer. Confirmed facts: worked at Shopify for 2 years; full-stack developer; 8 years building high-performing, SEO-optimized websites; now focused on AI-search optimization and AI automations. Photo: Google Drive original (Shopify shirt logo removed for the site).
-  - Nick, designer. Role-only bio by the user's choice: no years, employers or credentials. Photo: 200x200 LinkedIn image.
+  - Kevin, developer. Confirmed facts: worked at Shopify for 2 years; full-stack developer; 8 years building high-performing, SEO-optimized websites; now focused on AI-search optimization and AI automations.
+  - Nick, designer. Role-only bio by the user's choice: no years, employers or credentials.
+- The founders appear on the site as animated voxel characters (src/founderScene.js), drawn from their photos for likeness. Their real photos are not published, by the user's choice.
 - Concept sites built by the studio for illustrative trade businesses: `/snow/` live; ten more in progress (electrical, drywall, excavation, tile, flooring, paving, landscaping, pressure-washing, garage-doors, roofing). They are concept builds, not client work, and must be labelled that way.
 - Real reviews exist but are not handed over yet: the reviews section stays hidden until they are added to `src/content.js`.
 - No client names, results, ROI figures, awards or counts may be invented.

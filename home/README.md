@@ -36,7 +36,6 @@ npm run deploy            # build, stage to .deploy/, wrangler deploy
 - **Booking link:** `bookingUrl` in `src/config.js` is empty, so "Book a call" opens a pre-written email. Paste a Cal.com or Calendly link there.
 - **Project form:** there is no backend yet. Submitting opens the visitor's email app with the brief written out to the studio inbox. `src/submitProject.js` shows how to switch to Formspree or similar.
 - **Reviews:** add real, attributable reviews to `REVIEWS` in `src/content.js`. The section stays hidden while that list is empty.
-- **Nick's photo** is the 200×200 LinkedIn image. A larger photo (at least 960×1200) would look sharper; replace `public/media/nick.jpg`.
 
 ## Concept sites
 
@@ -56,7 +55,7 @@ three.js loads after the page hydrates, so it never delays the first paint. The 
 
 The mark is three tiers stepping up, with the top tier in orange (`public/logo-mark.svg`, `logo-mark-dark.svg`). The wordmark "TOP TIER" uses a custom pixel alphabet in `src/brand.js`, where every letter steps its corners the same way the mark does. Run `node scripts/make-brand.mjs` to regenerate the favicon set (`favicon.svg`, `favicon.ico`, `apple-touch-icon.png`, `icon-192/512.png`), `logo.png` and `og-image.jpg` from the same cells.
 
-Kevin's photo is his own Drive original. The Shopify shirt logo was removed by patching in nearby fabric. The duotone look on the page comes from CSS; the files are full colour.
+Nick and Kevin appear as animated voxel characters (`src/founderScene.js`), not photos. Each is built from the same blocks as the hero, matched to their real look: Nick with swept light-brown hair, a dark coat and a red check scarf; Kevin with dark styled hair, a black tee and white sneakers. They wave, blink and turn toward the pointer. three.js loads only when the cards come near the viewport. The stills `public/media/nick-character.png` and `kevin-character.png` are the fallback and the founders' images in the structured data; after changing the characters, run `node scripts/make-founder-posters.mjs` with the dev server up.
 
 ## Hosting (Cloudflare)
 

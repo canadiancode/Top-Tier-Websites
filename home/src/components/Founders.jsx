@@ -1,81 +1,63 @@
 import { useEffect, useRef } from 'react'
-import { MEDIA } from '../config'
 import { FOUNDERS } from '../content'
-import { prefersReducedMotion, useSeen } from '../lib'
+import { prefersReducedMotion } from '../lib'
 import { MaskHeading, Reveal } from './Reveal'
 
-const SRC = { nick: MEDIA.nick, kevin: MEDIA.kevinSm }
+const BASE = import.meta.env.BASE_URL
 
 /**
- * Portrait that resolves from coarse pixels to the photo when it scrolls into view.
- * The <img> is the real, accessible image; the canvas only draws the mosaic over it while it resolves.
+ * A founder as an animated voxel character (src/founderScene.js), waving.
+ * three.js loads only when the card nears the viewport. Until then, and without WebGL or JS,
+ * a still render of the same character shows.
  */
-function PixelPortrait({ src, alt }) {
-  const wrap = useRef(null)
-  const canvas = useRef(null)
-  const seen = useSeen(wrap, '0px 0px -20% 0px')
+function FounderCharacter({ id, name }) {
+  const ref = useRef(null)
 
   useEffect(() => {
-    const c = canvas.current
-    if (!c || !seen) return
-    if (prefersReducedMotion()) {
-      c.style.opacity = '0'
-      return
-    }
-    const img = new Image()
-    img.src = src
-    let raf
+    const el = ref.current
+    if (!el) return
+    let scene
     let cancelled = false
-    img.onload = () => {
-      if (cancelled) return
-      const ctx = c.getContext('2d')
-      const W = (c.width = 480)
-      const H = (c.height = Math.round((480 * c.clientHeight) / Math.max(1, c.clientWidth)) || 600)
-      // object-fit: cover crop
-      const s = Math.max(W / img.width, H / img.height)
-      const dw = img.width * s
-      const dh = img.height * s
-      const off = document.createElement('canvas')
-      const octx = off.getContext('2d')
-      const steps = [6, 10, 16, 26, 42, 70, 120]
-      let k = -1
-      const t0 = performance.now()
-      const draw = (now) => {
-        // rAF timestamps can predate t0 by a frame; clamp so the first step is always valid.
-        const elapsed = Math.max(0, now - t0)
-        const idx = Math.min(steps.length - 1, Math.floor(elapsed / 140))
-        try {
-          if (idx !== k) {
-            k = idx
-            const cols = steps[idx]
-            const rows = Math.round((cols * H) / W)
-            off.width = cols
-            off.height = rows
-            octx.drawImage(img, ((W - dw) / 2) * (cols / W), ((H - dh) / 2) * (rows / H), dw * (cols / W), dh * (rows / H))
-            ctx.imageSmoothingEnabled = false
-            ctx.clearRect(0, 0, W, H)
-            ctx.drawImage(off, 0, 0, cols, rows, 0, 0, W, H)
-          }
-        } catch {
-          c.classList.add('is-done') // never leave a portrait stuck in pixels
-          return
-        }
-        if (elapsed < steps.length * 140) raf = requestAnimationFrame(draw)
-        else c.classList.add('is-done')
+    const start = () => {
+      const probe = document.createElement('canvas')
+      if (!(probe.getContext('webgl2') || probe.getContext('webgl'))) {
+        el.dataset.ready = 'fallback'
+        return
       }
-      raf = requestAnimationFrame(draw)
+      import('../founderScene.js')
+        .then(({ createFounder }) => {
+          if (cancelled) return
+          scene = createFounder(el, id, { reduced: prefersReducedMotion() })
+          el.classList.add('is-live')
+        })
+        .catch(() => {
+          el.dataset.ready = 'fallback'
+        })
     }
+    const io = new IntersectionObserver(
+      ([e]) => {
+        if (!e.isIntersecting) return
+        io.disconnect()
+        start()
+      },
+      { rootMargin: '400px 0px' },
+    )
+    io.observe(el)
     return () => {
       cancelled = true
-      cancelAnimationFrame(raf)
+      io.disconnect()
+      scene?.destroy()
     }
-  }, [seen, src])
+  }, [id])
 
   return (
-    <div className={`portrait ${seen ? 'is-in' : ''}`} ref={wrap}>
-      <img src={src} alt={alt} loading="lazy" decoding="async" width="480" height="600" />
-      <canvas ref={canvas} aria-hidden="true" />
-    </div>
+    <div
+      ref={ref}
+      className="character"
+      role="img"
+      aria-label={`${name} as a waving block character`}
+      style={{ '--poster': `url(${BASE}media/${id}-character.png)` }}
+    />
   )
 }
 
@@ -92,7 +74,7 @@ export default function Founders() {
         <div className="founders__grid">
           {FOUNDERS.map((f, i) => (
             <Reveal as="article" className={`founder founder--${f.id} cut cut--tr`} key={f.id} delay={i * 0.08}>
-              <PixelPortrait src={SRC[f.photo]} alt={`${f.name}, ${f.role.toLowerCase()} at Top Tier Websites`} />
+              <FounderCharacter id={f.id} name={f.name} />
               <div className="founder__text">
                 <h3 className="founder__name">{f.name}</h3>
                 <p className="founder__role label">{f.role}</p>

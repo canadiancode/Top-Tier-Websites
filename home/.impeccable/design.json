@@ -295,9 +295,9 @@
         "purpose": "Full-screen menu open/close; tabs stagger 0.05s."
       },
       {
-        "name": "portrait-resolve",
-        "value": "mosaic 6, 10, 16, 26, 42, 70, 120 columns, 140ms per step",
-        "purpose": "Founder portraits resolving from pixels."
+        "name": "founder-wave",
+        "value": "pop-up 0.8s easeOutBack, then a loop: arm wave 7.5 rad/s ±0.32, body bounce at 2.2, blink every 3.4s",
+        "purpose": "Founders as voxel characters, waving."
       },
       {
         "name": "wordmark-drop",
@@ -420,7 +420,7 @@
       "name": "Founder Card",
       "kind": "card",
       "refersTo": "founder-card",
-      "description": "Fog card with a top-right chamfer: pixel-resolving grayscale portrait under a green screen blend, Pixelify name, mono role, soft-ink bio.",
+      "description": "Fog card with a top-right chamfer: evergreen panel with the founder as an animated voxel character waving on a small green plinth, Pixelify name, mono role, soft-ink bio.",
       "html": "<article class=\"ds-founder\"><div class=\"ds-founder__img\"></div><div class=\"ds-founder__text\"><h3>Kevin</h3><p class=\"ds-label\">Developer</p><p class=\"ds-founder__bio\">Full-stack developer focused on search and automation.</p></div></article>",
       "css": ".ds-founder { --c: 32px; display: grid; grid-template-columns: 1fr 1fr; max-width: 560px; background: #e4ded1; color: #0b4f3a; clip-path: polygon(0 0, calc(100% - var(--c)) 0, 100% var(--c), 100% 100%, 0 100%); } .ds-founder__img { aspect-ratio: 4/5; background: #0b4f3a; } .ds-founder__text { display: flex; flex-direction: column; padding: 24px; } .ds-founder h3 { margin: 0; font: 600 3.2rem/0.9 'Pixelify Sans', monospace; } .ds-label { margin: 10px 0 0; font: 450 12px/1.35 'Geist Mono', ui-monospace, monospace; letter-spacing: 0.01em; text-transform: uppercase; } .ds-founder__bio { margin: auto 0 0; padding-top: 28px; font: 400 1.05rem/1.5 'Geist', system-ui, sans-serif; color: #3e5e52; }"
     },

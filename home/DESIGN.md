@@ -299,7 +299,7 @@ The studio's button is a chamfered tab, solid and square.
 - **Corner Style:** one chamfered corner (see Shapes).
 - **Background:** fog on paper (founder cards, reviews), green panels on paper (statement about, footer about), paper panel on green (contact form).
 - **Shadow Strategy:** none.
-- **Founder card:** two columns, a 4:5 portrait in grayscale under a green screen blend that resolves from a coarse pixel mosaic (6 to 120 columns in seven steps) when it enters, then text with a Pixelify name, mono role and soft-ink bio pinned to the bottom.
+- **Founder card:** two columns: a 4:5 evergreen panel holding the founder as an animated voxel character (same 0.94 blocks, light and shadow as the hero), standing on a small green plinth, waving, blinking and turning toward the pointer; then text with a Pixelify name, mono role and soft-ink bio pinned to the bottom. A transparent still of each character is the fallback.
 
 ### Inputs / Fields
 - **Style:** underline only, 1.5px green, transparent fill, 17px text, no radius; label 14px/560 above with a mono required/optional mark.

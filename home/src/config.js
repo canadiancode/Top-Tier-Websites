@@ -24,7 +24,4 @@ export const bookingHref = () =>
 const BASE = import.meta.env.BASE_URL
 export const MEDIA = {
   heroPoster: `${BASE}media/hero-object.png`,
-  kevin: `${BASE}media/kevin.jpg`,
-  kevinSm: `${BASE}media/kevin-sm.jpg`,
-  nick: `${BASE}media/nick.jpg`,
 }

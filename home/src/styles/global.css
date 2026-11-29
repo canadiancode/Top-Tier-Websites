@@ -1355,38 +1355,20 @@ html:not(.js) .system__progress,
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   background: var(--fog);
 }
-.portrait {
+.character {
   position: relative;
   aspect-ratio: 4 / 5;
   overflow: hidden;
+  background: var(--poster) center / contain no-repeat, var(--green);
+}
+.character.is-live {
   background: var(--green);
 }
-.portrait img,
-.portrait canvas {
+.character canvas {
   position: absolute;
   inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  filter: grayscale(1) contrast(1.12) brightness(1.04);
-}
-.portrait canvas {
-  image-rendering: pixelated;
-  transition: opacity 0.5s var(--ease);
-}
-.portrait canvas.is-done {
-  opacity: 0;
-}
-.portrait::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: var(--green);
-  mix-blend-mode: screen;
-  pointer-events: none;
-}
-.js .portrait:not(.is-in) img {
-  opacity: 0;
+  width: 100% !important;
+  height: 100% !important;
 }
 .founder__text {
   display: flex;
@@ -1869,7 +1851,7 @@ html:not(.js) .system__progress,
   .founder {
     grid-template-columns: 1fr;
   }
-  .portrait {
+  .character {
     aspect-ratio: 5 / 4;
   }
 }

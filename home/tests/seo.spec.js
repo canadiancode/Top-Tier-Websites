@@ -70,8 +70,8 @@ test.describe('SEO & AI readiness', () => {
       'media/work-snow.mp4',
       'media/work-snow.jpg',
       'media/hero-object.png',
-      'media/kevin.jpg',
-      'media/nick.jpg',
+      'media/nick-character.png',
+      'media/kevin-character.png',
     ]) {
       const r = await request.get(`./${p}`)
       expect(r.status(), p).toBe(200)
