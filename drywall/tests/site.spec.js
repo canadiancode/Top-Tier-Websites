@@ -191,3 +191,23 @@ test.describe('Drywall & Mudding Company home page', () => {
   })
 
 })
+
+test.describe('Background video on phones', () => {
+  test('autoplay refused: the poster shows as a still image, with no paused video', async ({ page }) => {
+    await page.addInitScript(() => {
+      HTMLMediaElement.prototype.play = function () {
+        return Promise.reject(new DOMException('Autoplay refused', 'NotAllowedError'))
+      }
+    })
+    await page.goto('./', { waitUntil: 'load' })
+    await expect(page.locator('.hero video')).toHaveCount(0)
+    await expect(page.locator('.hero img[src*="hero."]').first()).toBeVisible()
+  })
+
+  test('reduced motion: no video elements are rendered', async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' })
+    await page.goto('./', { waitUntil: 'load' })
+    await expect(page.locator('video')).toHaveCount(0)
+    await expect(page.locator('.hero img[src*="hero."]').first()).toBeVisible()
+  })
+})

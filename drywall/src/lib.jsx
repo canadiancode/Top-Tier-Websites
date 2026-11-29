@@ -64,23 +64,28 @@ export function QuoteProvider({ children }) {
 
 export const useQuote = () => useContext(QuoteCtx)
 
-/* ---------- Lazy, viewport-aware background video ---------- */
+/* ---------- Lazy, viewport-aware background video ----------
+ * Plays muted and inline once it scrolls near. When the visitor prefers reduced motion, or the browser
+ * refuses autoplay (iOS Low Power Mode, data saver), the poster is shown as a plain image instead of a
+ * paused <video>, so phones never draw a native play button over the artwork. */
 export function BgVideo({ media, className = '', eager = false, label }) {
   const ref = useRef(null)
   const [load, setLoad] = useState(eager)
-  const [reduced, setReduced] = useState(false)
+  const [still, setStill] = useState(false)
   useEffect(() => {
-    setReduced(window.matchMedia('(prefers-reduced-motion: reduce)').matches)
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) setStill(true)
   }, [])
 
   useEffect(() => {
     const el = ref.current
-    if (!el || reduced) return
+    if (!el || still) return
     const io = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting) {
           setLoad(true)
-          el.play?.().catch(() => {})
+          el.play?.()?.catch((err) => {
+            if (err?.name === 'NotAllowedError') setStill(true)
+          })
         } else {
           el.pause?.()
         }
@@ -89,7 +94,19 @@ export function BgVideo({ media, className = '', eager = false, label }) {
     )
     io.observe(el)
     return () => io.disconnect()
-  }, [reduced])
+  }, [still])
+
+  if (still) {
+    return (
+      <img
+        className={className}
+        src={media.poster}
+        alt={label || ''}
+        aria-hidden={label ? undefined : true}
+        decoding="async"
+      />
+    )
+  }
 
   return (
     <video
@@ -99,12 +116,12 @@ export function BgVideo({ media, className = '', eager = false, label }) {
       muted
       loop
       playsInline
-      autoPlay={!reduced}
+      autoPlay
       preload={eager ? 'auto' : 'none'}
       aria-hidden={label ? undefined : true}
       aria-label={label}
     >
-      {load && !reduced && <source src={media.src} type="video/mp4" />}
+      {load && <source src={media.src} type="video/mp4" />}
     </video>
   )
 }

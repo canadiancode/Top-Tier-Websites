@@ -46,7 +46,7 @@ Screenshots from every engine and size are saved to `test-results/screens/`. An 
 
 - Served by the Worker `toptierwebsites-drywall` (`wrangler.jsonc`, `worker/index.js`) on the routes `toptierwebsites.ca/drywall*` and `www.toptierwebsites.ca/drywall*`. The Worker 301-redirects http and www to `https://toptierwebsites.ca`, and serves static assets from `.deploy/drywall/`.
 - The domain root (`/`, `/robots.txt`, `/llms.txt`, `/favicon.ico`) belongs to another Worker; this site adds no root routes.
-- **Auto-deploy (to be connected):** a Cloudflare Workers Build on `main` with root directory `drywall`, build command `npm run build && node scripts/stage-deploy.mjs`, deploy command `npx wrangler deploy`, `NODE_VERSION=22`, and build watch path `drywall/*`, so pushes that only touch other site folders don't rebuild this one.
+- **Auto-deploy (connected):** a Cloudflare Workers Build on `main` with root directory `drywall`, build command `npm run build && node scripts/stage-deploy.mjs`, deploy command `npx wrangler deploy`, `NODE_VERSION=22`, and build watch path `drywall/*`, so pushes that only touch other site folders don't rebuild this one.
 - `npm run deploy` works for a manual deploy from your machine.
 
 ## SEO and AI discoverability
