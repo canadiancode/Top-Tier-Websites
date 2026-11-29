@@ -11,6 +11,11 @@ fs.cpSync(path.join(root, 'dist'), out, { recursive: true })
 fs.writeFileSync(
   path.join(out, '_headers'),
   [
+    // The page itself always revalidates, so a deploy shows up on the next visit.
+    '/',
+    '  Cache-Control: public, max-age=0, must-revalidate',
+    '/index.html',
+    '  Cache-Control: public, max-age=0, must-revalidate',
     '/assets/*',
     '  Cache-Control: public, max-age=31536000, immutable',
     '/media/*',
