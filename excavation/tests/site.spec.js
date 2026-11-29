@@ -95,10 +95,13 @@ test.describe('Excavation Company home page', () => {
 
   test('hero quote starter pre-fills the full form', async ({ page }) => {
     await page.goto('./', { waitUntil: 'load' })
-    await page.locator('.starter select').nth(0).selectOption('Perimeter drain tile or drainage')
-    await page.locator('.starter select').nth(1).selectOption('Burnaby')
-    await page.getByRole('button', { name: /continue to quote/i }).click()
-    await expect(page.locator('#projectType')).toHaveValue('Perimeter drain tile or drainage')
+    // Retry until hydration has wired the starter (a click before hydration does nothing).
+    await expect(async () => {
+      await page.locator('.starter select').nth(0).selectOption('Perimeter drain tile or drainage')
+      await page.locator('.starter select').nth(1).selectOption('Burnaby')
+      await page.getByRole('button', { name: /continue to quote/i }).click()
+      await expect(page.locator('#projectType')).toHaveValue('Perimeter drain tile or drainage', { timeout: 2_000 })
+    }).toPass({ timeout: 20_000 })
     await expect(page.locator('#city')).toHaveValue('Burnaby')
     await expect(page.locator('#quote')).toBeInViewport({ ratio: 0.1 })
   })
