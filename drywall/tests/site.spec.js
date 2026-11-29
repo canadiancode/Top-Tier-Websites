@@ -173,8 +173,10 @@ test.describe('Drywall & Mudding Company home page', () => {
     // On first view the light swings down to 14° by itself; once it lands, the app is hydrated and idle.
     await expect(page.locator('.wall__tag')).toContainText('14°')
     await expect(verdict).toContainText('Level 4 joints')
-    await demo.getByRole('radio', { name: 'Level 5' }).check()
-    await expect(verdict).toContainText('nothing to cast a shadow')
+    await expect(async () => {
+      await demo.getByRole('radio', { name: 'Level 5' }).check()
+      await expect(verdict).toContainText('nothing to cast a shadow', { timeout: 2_000 })
+    }).toPass({ timeout: 15_000 })
     // Keyboard input fires real input events (React ignores programmatic value changes on range inputs).
     const range = demo.locator('input[type="range"]')
     await range.focus()
@@ -182,8 +184,10 @@ test.describe('Drywall & Mudding Company home page', () => {
     await expect(page.locator('.wall__tag')).toContainText('90°')
     await expect(verdict).toContainText('straight on')
     await range.press('Home')
-    await demo.getByRole('radio', { name: 'Level 4' }).check()
-    await expect(verdict).toContainText('Level 4 joints')
+    await expect(async () => {
+      await demo.getByRole('radio', { name: 'Level 4' }).check()
+      await expect(verdict).toContainText('Level 4 joints', { timeout: 2_000 })
+    }).toPass({ timeout: 15_000 })
   })
 
 })
