@@ -46,7 +46,7 @@ Screenshots from every engine and size are saved to `test-results/screens/`. An 
 
 - Served by the Worker `toptierwebsites-roofing` (`wrangler.jsonc`, `worker/index.js`) on the routes `toptierwebsites.ca/roofing*` and `www.toptierwebsites.ca/roofing*`. `www` and `http` are 301-redirected to `https://toptierwebsites.ca`.
 - This Worker does **not** own the domain root: `/`, `/robots.txt`, `/llms.txt` and `/favicon.ico` belong to the domain-root Worker (the reference site in this repo). Add `Sitemap: https://toptierwebsites.ca/roofing/sitemap.xml` to that root `robots.txt`.
-- **Auto-deploy (to be connected):** a Cloudflare Workers Build on `main` with root directory `roofing`, Node 22, build command `npm run build && node scripts/stage-deploy.mjs`, deploy command `npx wrangler deploy`, and build watch path `roofing/*`, so pushes that only touch other site folders don't rebuild this one.
+- **Auto-deploy (connected):** a Cloudflare Workers Build on `main` with root directory `roofing`, Node 22, build command `npm run build && node scripts/stage-deploy.mjs`, deploy command `npx wrangler deploy`, and build watch path `roofing/*`, so pushes that only touch other site folders don't rebuild this one.
 - `npm run deploy` works for a manual deploy from your machine.
 
 ## SEO and AI discoverability
