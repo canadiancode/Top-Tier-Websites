@@ -45,7 +45,7 @@ Screenshots from every engine and size are saved to `test-results/screens/`. An 
 
 - Served by the Worker `toptierwebsites-electrical` (`wrangler.jsonc`, `worker/index.js`), routes `toptierwebsites.ca/electrical*` and `www.toptierwebsites.ca/electrical*` only. http and www 301-redirect to `https://toptierwebsites.ca`.
 - The domain root (`/`, `/robots.txt`, `/llms.txt`) belongs to the separate Worker that owns the domain root; this site adds no root routes and ships no `robots.txt`. Its `llms.txt` is served at `/electrical/llms.txt`.
-- **Auto-deploy (to be connected):** a Cloudflare Workers Build on pushes to `main`, root directory `electrical`, build watch path `electrical/*`, Node 22, build command `npm run build && node scripts/stage-deploy.mjs`, deploy command `npx wrangler deploy`.
+- **Auto-deploy (connected):** a Cloudflare Workers Build on pushes to `main`, root directory `electrical`, build watch path `electrical/*`, Node 22, build command `npm run build && node scripts/stage-deploy.mjs`, deploy command `npx wrangler deploy`.
 - `npm run deploy` works for a manual deploy from your machine.
 
 ## SEO and AI discoverability
