@@ -30,6 +30,6 @@ export const MEDIA = {
   roller: clip('roller'),
   markings: clip('markings'),
   aerial: clip('aerial'),
-  curve: clip('curve'),
+  rake: clip('rake'),
   lot: clip('lot'),
 }

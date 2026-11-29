@@ -62,9 +62,9 @@ export function Intro() {
             viewport={{ once: true, margin: '0px 0px -15% 0px' }}
             transition={{ duration: 1.4, ease: EASE }}
           >
-            <BgVideo media={MEDIA.curve} className="intro__video" />
+            <BgVideo media={MEDIA.rake} className="intro__video" />
             <span className="intro__media-tag">
-              <Ruler size={14} strokeWidth={2} aria-hidden="true" /> Surface lift, rolled while hot
+              <Ruler size={14} strokeWidth={2} aria-hidden="true" /> Hot mix raked to grade at the edges
             </span>
           </motion.div>
           <div className="intro__points">
