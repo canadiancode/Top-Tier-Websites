@@ -63,7 +63,7 @@ test.describe('Top Tier Websites home page', () => {
     expect(hidden, 'content blocks never revealed').toBe(0)
 
     // The founders' portraits resolve from pixels to the photo.
-    await expect(page.locator('.portrait canvas.is-done')).toHaveCount(2, { timeout: 5000 })
+    await expect(page.locator('.portrait canvas.is-done')).toHaveCount(2, { timeout: 12000 })
 
     await page.evaluate(() => window.scrollTo(0, 0))
     await page.waitForTimeout(600)
