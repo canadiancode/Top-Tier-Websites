@@ -54,7 +54,7 @@ export default function Footer() {
                   <a href={`/${w.slug}/`}>{w.name}</a>
                 </li>
               ))}
-              <li className="footer__muted">More in the workshop</li>
+              {WORK.some((w) => !w.live) && <li className="footer__muted">More in the workshop</li>}
             </ul>
           </div>
         </div>

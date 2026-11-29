@@ -165,6 +165,32 @@ test.describe('Top Tier Websites home page', () => {
     await expect(page.getByRole('button', { name: 'Menu' })).toBeFocused()
   })
 
+  test('when autoplay is refused, concept previews fall back to still images (no play buttons)', async ({ browser }) => {
+    const ctx = await browser.newContext({ viewport: { width: 1280, height: 800 } })
+    await ctx.addInitScript(() => {
+      HTMLMediaElement.prototype.play = () => Promise.reject(new DOMException('blocked', 'NotAllowedError'))
+    })
+    const page = await ctx.newPage()
+    await page.goto('./#work', { waitUntil: 'load' })
+    await page.locator('#work').scrollIntoViewIfNeeded()
+    await page.waitForTimeout(600)
+    const first = page.locator('#work .case').first()
+    await first.scrollIntoViewIfNeeded()
+    await expect(first.locator('video')).toHaveCount(0)
+    await expect(first.locator('img.case__video')).toBeVisible()
+    await ctx.close()
+  })
+
+  test('with reduced motion there are no <video> elements at all', async ({ browser }) => {
+    const ctx = await browser.newContext({ reducedMotion: 'reduce', viewport: { width: 1280, height: 800 } })
+    const page = await ctx.newPage()
+    await page.goto('./', { waitUntil: 'load' })
+    await page.waitForTimeout(500)
+    await expect(page.locator('video')).toHaveCount(0)
+    await expect(page.locator('img.case__video').first()).toBeAttached()
+    await ctx.close()
+  })
+
   test('with reduced motion every beat and block is shown, nothing waits on scroll', async ({ browser }) => {
     const ctx = await browser.newContext({ reducedMotion: 'reduce', viewport: { width: 1280, height: 800 } })
     const page = await ctx.newPage()

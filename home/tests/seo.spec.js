@@ -85,6 +85,7 @@ test.describe('SEO & AI readiness', () => {
     expect(robots).toContain('Sitemap: https://toptierwebsites.ca/sitemap.xml')
     expect(robots).toContain('Sitemap: https://toptierwebsites.ca/snow/sitemap.xml')
     expect(robots).toContain('User-agent: GPTBot')
+    expect((robots.match(/^Sitemap: /gm) || []).length, 'home + all eleven concept sites').toBe(12)
     const llms = await (await request.get('./llms.txt')).text()
     expect(llms).toMatch(/^# Top Tier Websites/)
     expect(llms).toContain('https://toptierwebsites.ca/snow/')

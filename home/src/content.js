@@ -81,12 +81,12 @@ export const WORK = [
   { slug: 'roofing', name: 'Roofing & Siding Company', trade: 'Roofing + siding', live: true },
   { slug: 'landscaping', name: 'Landscaping Company', trade: 'Landscaping', live: true },
   { slug: 'paving', name: 'Asphalt & Paving Company', trade: 'Asphalt + paving', live: true },
-  { slug: 'drywall', name: 'Drywall & Mudding Company', trade: 'Drywall + finishing', live: false },
-  { slug: 'excavation', name: 'Excavation Company', trade: 'Excavation', live: false },
+  { slug: 'drywall', name: 'Drywall & Mudding Company', trade: 'Drywall + finishing', live: true },
+  { slug: 'excavation', name: 'Excavation Company', trade: 'Excavation', live: true },
   { slug: 'tile', name: 'Tile & Stone Company', trade: 'Tile + stone', live: true },
   { slug: 'flooring', name: 'Flooring Company', trade: 'Flooring', live: true },
-  { slug: 'pressure-washing', name: 'Pressure Washing Company', trade: 'Pressure washing', live: false },
-  { slug: 'garage-doors', name: 'Garage Door & Gate Company', trade: 'Garage doors + gates', live: false },
+  { slug: 'pressure-washing', name: 'Pressure Washing Company', trade: 'Pressure washing', live: true },
+  { slug: 'garage-doors', name: 'Garage Door & Gate Company', trade: 'Garage doors + gates', live: true },
 ]
 
 export const VALUES = [

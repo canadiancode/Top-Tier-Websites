@@ -2054,3 +2054,11 @@ html:not(.js) .system__progress,
   filter: drop-shadow(1px 0 0 var(--paper)) drop-shadow(-1px 0 0 var(--paper)) drop-shadow(0 1px 0 var(--paper))
     drop-shadow(0 -1px 0 var(--paper));
 }
+
+/* Never let a browser draw its own play button over a background or preview video. */
+video::-webkit-media-controls,
+video::-webkit-media-controls-start-playback-button,
+video::-webkit-media-controls-overlay-play-button {
+  display: none !important;
+  -webkit-appearance: none;
+}

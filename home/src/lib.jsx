@@ -102,46 +102,54 @@ export function useSeen(ref, margin = '0px 0px -12% 0px') {
 }
 
 /* ---------- Lazy, viewport-aware video ---------- */
+/**
+ * Loads its source only near the viewport and plays only while visible. When motion is reduced,
+ * or the browser refuses autoplay (iOS Low Power Mode), it renders the poster as a plain image
+ * instead: a paused <video poster> would get the browser's play-button overlay on top.
+ */
 export function LazyVideo({ src, poster, className = '', label }) {
   const ref = useRef(null)
   const [load, setLoad] = useState(false)
-  const [reduced, setReduced] = useState(false)
-  useEffect(() => setReduced(prefersReducedMotion()), [])
+  const [still, setStill] = useState(false)
+
+  useEffect(() => {
+    if (prefersReducedMotion()) setStill(true)
+  }, [])
 
   useEffect(() => {
     const el = ref.current
-    if (!el || reduced) return
+    if (!el || still) return
+    const play = () =>
+      el.play?.()?.catch((err) => {
+        if (err?.name === 'NotAllowedError') setStill(true)
+      })
     const io = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting) {
           setLoad(true)
-          el.play?.().catch(() => {})
+          play()
         } else el.pause?.()
       },
       { rootMargin: '200px 0px' },
     )
     io.observe(el)
     return () => io.disconnect()
-  }, [reduced])
+  }, [still])
 
   useEffect(() => {
-    if (load) ref.current?.load?.()
-  }, [load])
+    const el = ref.current
+    if (!load || still || !el) return
+    el.load?.()
+    el.play?.()?.catch((err) => {
+      if (err?.name === 'NotAllowedError') setStill(true)
+    })
+  }, [load, still])
+
+  if (still) return <img className={className} src={poster} alt={label || ''} aria-hidden={label ? undefined : true} decoding="async" />
 
   return (
-    <video
-      ref={ref}
-      className={className}
-      poster={poster}
-      muted
-      loop
-      playsInline
-      autoPlay={!reduced}
-      preload="none"
-      aria-label={label}
-      aria-hidden={label ? undefined : true}
-    >
-      {load && !reduced && <source src={src} type="video/mp4" />}
+    <video ref={ref} className={className} poster={poster} muted loop playsInline autoPlay preload="none" aria-label={label} aria-hidden={label ? undefined : true}>
+      {load && <source src={src} type="video/mp4" />}
     </video>
   )
 }
