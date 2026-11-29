@@ -1,0 +1,21 @@
+// Static site served at https://toptierwebsites.ca/drywall/ by a Cloudflare Worker (worker/index.js + static assets).
+// `npm run deploy` builds, stages dist/ into .deploy/drywall/, and runs `wrangler deploy`.
+// The domain root (/, /robots.txt, /llms.txt, /favicon.ico) belongs to the domain-root Worker.
+{
+  "name": "toptierwebsites-drywall",
+  "main": "worker/index.js",
+  "compatibility_date": "2026-11-01",
+  "assets": {
+    "directory": "./.deploy",
+    "binding": "ASSETS",
+    "run_worker_first": true,
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "none"
+  },
+  "routes": [
+    { "pattern": "toptierwebsites.ca/drywall*", "zone_name": "toptierwebsites.ca" },
+    { "pattern": "www.toptierwebsites.ca/drywall*", "zone_name": "toptierwebsites.ca" }
+  ],
+  "workers_dev": true,
+  "observability": { "enabled": true }
+}
